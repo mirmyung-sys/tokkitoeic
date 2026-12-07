@@ -143,6 +143,46 @@ footer b{color:var(--ink)}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
+
+/* try now */
+.try{background:linear-gradient(180deg,#fff 0,var(--cream) 100%)}
+.tcard{max-width:760px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 60px -30px rgba(43,33,28,.25);overflow:hidden}
+.ttab{display:flex;border-bottom:1px solid var(--line)}
+.ttab button{flex:1;border:0;background:#fff;padding:16px 10px;font:inherit;font-weight:700;font-size:16px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent}
+.ttab button.on{color:var(--btn);border-bottom-color:var(--btn);background:#FFF8F2}
+.tbody{padding:28px 30px 30px}
+.tq{font-size:20px;font-weight:700;line-height:1.5;margin:6px 0 18px}
+.tlab{font-size:13px;font-weight:700;color:var(--btn)}
+.topts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topts button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:15px 14px;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer;transition:all .15s;color:var(--ink)}
+.topts button:hover{border-color:#F4B7AE;background:#FFF8F2}
+.topts button.ok{border-color:var(--mint);background:#E9F8F3;color:#0E7A60}
+.topts button.no{border-color:#F08A80;background:#FFF0EE;color:#C0392B}
+.texp{display:none;color:var(--ink);margin-top:18px;background:var(--cream);border-radius:16px;padding:18px 20px;font-size:15.5px;line-height:1.65}
+.texp b{display:block;margin-bottom:4px;font-size:16px}
+.texp.show{display:block;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.p1wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.p1wrap img{width:100%;border-radius:16px;display:block}
+.play{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-bottom:12px}
+.play i{width:30px;height:30px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
+.p1wrap .topts{grid-template-columns:repeat(4,1fr)}
+.p1wrap .topts button{text-align:center;font-size:18px}
+.tnext{margin-top:20px;text-align:center}
+/* checklist */
+.chk{max-width:860px;margin:40px auto 0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+.chk .r{display:grid;grid-template-columns:1fr 150px;align-items:center;border-top:1px solid var(--line);padding:18px 24px;font-size:16.5px}
+.chk .r:first-child{border-top:0;background:var(--cream);font-weight:700;font-size:14px;color:var(--sub);padding:14px 24px}
+.chk .r b{font-weight:700}
+.chk .r span{color:var(--sub);font-size:14px;display:block;font-weight:400;margin-top:2px}
+.chk .y{justify-self:center;background:#E9F8F3;color:#0E7A60;font-weight:800;border-radius:999px;padding:7px 14px;font-size:14px;white-space:nowrap}
+@media (max-width:900px){
+ .tbody{padding:22px 18px 24px}.tq{font-size:18px}
+ .topts{grid-template-columns:1fr}
+ .p1wrap{grid-template-columns:1fr}
+ .chk .r{grid-template-columns:1fr 96px;padding:16px 16px;font-size:15.5px}
+ .chk .y{padding:6px 10px;font-size:13px}
+}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.float{animation:none}}
 /* mobile */
 @media (max-width:900px){
@@ -181,7 +221,7 @@ footer b{color:var(--ink)}
 <header class="nav"><div class="wrap">
   <a class="logo" href="/"><img src="/rabbit_s.png" alt="">토끼토익</a>
   <nav class="menu">
-    <a href="#fix">리뷰 380건</a><a href="#how">공부 방법</a><a href="#feat">학습 기능</a><a href="#pass">이용권</a><a href="#faq">자주 묻는 질문</a>
+    <a href="#try">한 문제 풀어보기</a><a href="#fix">리뷰 380건</a><a href="#how">공부 방법</a><a href="#feat">학습 기능</a><a href="#pass">이용권</a><a href="#faq">자주 묻는 질문</a>
   </nav>
   <a class="btn p sm" href="/app/#diag">무료 진단</a>
 </div></header>
@@ -222,6 +262,37 @@ footer b{color:var(--ink)}
   <div class="st"><b>0<small>개</small></b><span>공부 화면 광고</span></div>
   <div class="st"><b>0<small>원</small></b><span>모르고 빠지는 자동결제</span></div>
 </div></div>
+
+
+<section class="try" id="try"><div class="wrap">
+  <div class="center rv">
+    <div class="eye">TRY NOW</div>
+    <h2>설치도 가입도 없이,<br>여기서 한 문제 풀어 보세요</h2>
+    <p class="sub">토끼토익 앱에 들어 있는 실제 문제입니다. 고르면 바로 함정 해설이 나옵니다.</p>
+  </div>
+  <div class="tcard rv">
+    <div class="ttab"><button class="on" data-t="r">RC · Part 5 문법</button><button data-t="l">LC · Part 1 사진</button></div>
+    <div class="tbody" id="tR">
+      <div class="tlab">Part 5 · 전치사 vs 접속사</div>
+      <div class="tq">___ the heavy rain, the outdoor event was held as planned.</div>
+      <div class="topts" data-a="1" data-x="tRx"><button>(A) Although</button><button>(B) Despite</button><button>(C) Because</button><button>(D) Unless</button></div>
+      <div class="texp" id="tRx"><b class="res"></b>뒤에 명사구(the heavy rain)만 있으므로 전치사 <b style="display:inline">Despite</b>. Although는 뒤에 주어+동사가 와야 합니다 — 뜻이 맞아 보여서 가장 많이 고르는 함정입니다.</div>
+    </div>
+    <div class="tbody" id="tL" style="display:none">
+      <div class="p1wrap">
+        <img src="/img/tk_p1_1.jpg" alt="Part 1 사진" loading="lazy">
+        <div>
+          <div class="tlab">Part 1 · 사진 묘사</div>
+          <button class="play" id="tPlay"><i>▶</i><span>원어민 음성 듣기</span></button>
+          <audio id="tAu" src="/audio/tk_p1_1.mp3" preload="none"></audio>
+          <div class="topts" data-a="1" data-x="tLx"><button>A</button><button>B</button><button>C</button><button>D</button></div>
+        </div>
+      </div>
+      <div class="texp" id="tLx"><b class="res"></b>(A) A woman is planting a tree.<br>(B) A woman is watering some plants.<br>(C) Some flowers are being arranged in a vase.<br>(D) She's opening a window.<br><br>물뿌리개로 화분에 물을 주는 중입니다. window는 사진에 보이는 단어로 만든 함정입니다.</div>
+    </div>
+  </div>
+  <div class="tnext rv"><a class="btn p" href="/app/#diag">12문제 풀고 내 예상 점수 보기 →</a></div>
+</div></section>
 
 <section class="fix" id="fix"><div class="wrap">
   <div class="center rv">
@@ -280,8 +351,25 @@ footer b{color:var(--ink)}
     <ul class="tl">
       <li><b>강사가 검수한 해설</b>학원 수업에서 학생들이 실제로 많이 틀린 함정을 해설에 넣었습니다.</li>
       <li><b>앱 + 현장 수업</b>산본글로벌어학원 토익반 수업과 이어서 공부할 수 있습니다.</li>
-      <li><b>모르는 건 사람에게</b>막히는 문제는 강사에게 물어볼 수 있게 준비하고 있습니다.</li>
+      <li><b>산본에서 직접 상담</b>점수가 안 오르면 산본글로벌어학원에서 레벨테스트와 토익반 상담을 받을 수 있습니다.</li>
     </ul>
+  </div>
+</div></section>
+
+
+<section id="check" style="padding-top:10px"><div class="wrap">
+  <div class="center rv">
+    <div class="eye">CHECKLIST</div>
+    <h2>토익 앱 고를 때,<br>이 5가지만 확인하세요</h2>
+    <p class="sub">리뷰 380건에서 사람들이 가장 많이 후회한 것들입니다.</p>
+  </div>
+  <div class="chk rv">
+    <div class="r"><div>확인할 것</div><div style="justify-self:center">토끼토익</div></div>
+    <div class="r"><div><b>가입 전에 실력부터 볼 수 있나요?</b><span>회원가입·결제 정보 없이 3분 진단</span></div><div class="y">✓ 가능</div></div>
+    <div class="r"><div><b>끝나는 날 자동으로 결제되나요?</b><span>기간이 끝나면 그냥 끝납니다</span></div><div class="y">✓ 자동결제 없음</div></div>
+    <div class="r"><div><b>문제 풀 때 광고가 뜨나요?</b><span>공부 화면에는 결제 광고를 띄우지 않습니다</span></div><div class="y">✓ 광고 없음</div></div>
+    <div class="r"><div><b>듣기를 다시 들을 수 있나요?</b><span>연습할 때는 몇 번이든</span></div><div class="y">✓ 가능</div></div>
+    <div class="r"><div><b>해설을 누가 보나요?</b><span>산본 현장 토익 강사가 함정 위주로 검수</span></div><div class="y">✓ 강사 검수</div></div>
   </div>
 </div></section>
 
@@ -330,6 +418,16 @@ footer b{color:var(--ink)}
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});})();
 (function(){var m=document.querySelector('.mcta');addEventListener('scroll',function(){m.classList.toggle('show',scrollY>620)},{passive:true})})();
+</script>
+<script>
+(function(){
+ var tabs=document.querySelectorAll('.ttab button');
+ tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('tR').style.display=b.dataset.t==='r'?'':'none';document.getElementById('tL').style.display=b.dataset.t==='l'?'':'none';}});
+ document.querySelectorAll('.topts').forEach(function(g){var a=+g.dataset.a,bs=g.querySelectorAll('button'),x=document.getElementById(g.dataset.x);
+  bs.forEach(function(b,i){b.onclick=function(){bs.forEach(function(y,j){y.classList.remove('ok','no');if(j===a)y.classList.add('ok')});if(i!==a)b.classList.add('no');x.querySelector('.res').textContent=i===a?'정답입니다 👏':'아쉬워요 — 정답은 '+bs[a].textContent;x.classList.add('show');}})});
+ var pl=document.getElementById('tPlay'),au=document.getElementById('tAu');
+ if(pl)pl.onclick=function(){try{au.currentTime=0;au.play();pl.querySelector('span').textContent='다시 듣기';}catch(e){}};
+})();
 </script>
 </body>
 </html>
