@@ -1,5 +1,537 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>토끼토익 · 곧 만나요</title><meta name="robots" content="noindex"><link rel="icon" href="logo.svg">
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF6EC;color:#2B211C;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;text-align:center}
-.w{padding:32px}img{width:min(380px,82vw);height:auto}h1{font-size:40px;margin:18px 0 8px;color:#FF5A4E;letter-spacing:-1px}p{font-size:19px;line-height:1.6;margin:6px 0}.s{color:#7a6a60;font-size:15px;margin-top:22px}</style></head>
-<body><div class="w"><img src="logo.svg" alt="토끼토익"><p>3분이면 내 토익 점수가 보입니다.</p><p><b>2027년 1월 오픈 준비 중</b></p><p class="s">TOKKI TOEIC · tokkitoeic.com</p></div></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EC">
+<title>토끼토익 · 3분이면 내 토익 점수가 보입니다</title>
+<link rel="icon" href="icon96.png">
+<style>
+:root{--coral:#FF5A4E;--btn:#E8473C;--ink:#2B211C;--cream:#FFF6EC;--peach:#FFE3CF;--sub:#7A6A60;--line:#F1DCCB;--ok:#1E9E6A;--okbg:#E6F6EE;--nobg:#FDE8E6;--fs:17px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream)}
+body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;color:var(--ink);line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,246,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;letter-spacing:-.5px;color:var(--ink);text-decoration:none;background:none;border:0}
+.brand img{height:30px}
+.hbtn{display:flex;gap:6px}
+.chip{height:34px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:800}
+.chip.on{border-color:var(--btn);color:var(--btn)}
+.btn{display:flex;align-items:center;justify-content:center;background:var(--btn);color:#fff;font-weight:800;border:0;border-radius:14px;width:100%;height:56px;font-size:18px}
+.btn.ghost{background:#fff;color:var(--btn);border:2px solid var(--btn)}
+.btn.soft{background:var(--peach);color:var(--btn)}
+.btn:disabled{opacity:.4}
+.view{display:none}.view.on{display:block}
+/* landing */
+.hero{padding:30px 0 28px;text-align:center}
+.tag{display:inline-block;background:var(--peach);color:var(--btn);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:34px;line-height:1.28;font-weight:900;letter-spacing:-1px;margin:16px 0 12px}
+.hero h1 em,.em{font-style:normal;color:var(--coral)}
+.hero p{font-size:16px;color:var(--sub)}
+.bun{width:160px;margin:22px auto 20px;display:block}
+.cta{display:grid;gap:10px}
+.small{display:block;margin-top:12px;font-size:13px;color:var(--sub);text-align:center}
+section{padding:32px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:800;color:var(--coral);letter-spacing:1.5px}
+h2{font-size:25px;line-height:1.35;font-weight:900;letter-spacing:-.6px;margin:6px 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.list{display:grid;gap:10px}
+.fx .q{padding-left:22px;font-size:13px;color:var(--sub);text-decoration:line-through;text-decoration-color:#C9B5A6}
+.fx .a{font-size:16px;font-weight:800;margin-top:4px;display:grid;grid-template-columns:22px 1fr}
+.fx .a::before{content:"→";color:var(--coral)}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+.form{display:grid;gap:10px}
+.form input[type=text],.form input[type=tel]{height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font-size:16px;background:#fff;color:var(--ink)}
+.form label{font-size:14px;color:var(--sub);display:flex;gap:8px;align-items:center}
+footer{padding:26px 0 30px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);text-align:center}
+/* onboarding */
+.ob{padding:28px 0}
+.step-n{font-size:13px;font-weight:800;color:var(--coral)}
+.ob h2{margin-bottom:8px}
+.ob p.d{color:var(--sub);font-size:15px;margin-bottom:20px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.pick button{height:64px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:19px}
+.pick button small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
+.pick button.on{border-color:var(--btn);background:#FFF0E8;color:var(--btn)}
+.pick.one{grid-template-columns:1fr}
+.pick.one button{height:auto;padding:16px;text-align:left}
+/* test */
+.tbar{position:sticky;top:58px;z-index:10;background:var(--cream);padding:12px 0 10px}
+.tbar .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800}
+.tbar .row span:last-child{color:var(--sub);font-weight:700}
+.prog{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--coral);border-radius:9px;transition:width .25s}
+.part{display:inline-block;font-size:12px;font-weight:800;color:var(--btn);background:var(--peach);padding:4px 10px;border-radius:999px;margin:6px 0 12px}
+.psg{position:sticky;top:118px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:calc(var(--fs) - 2px);line-height:1.6;max-height:38vh;overflow:auto;margin-bottom:14px;box-shadow:0 6px 14px rgba(43,33,28,.06)}
+.psg mark{background:#FFE58A;color:inherit}
+.blank{background:var(--peach);color:var(--btn);padding:0 6px;border-radius:6px;font-weight:900}
+.q{font-size:var(--fs);font-weight:700;line-height:1.55;margin-bottom:16px}
+.lcbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;margin-bottom:16px}
+.lcbox p{font-size:14px;color:var(--sub);margin-top:10px}
+.play{height:52px;padding:0 22px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:900;font-size:17px}
+.opts{display:grid;gap:10px}
+.opts.abc{grid-template-columns:repeat(3,1fr)}.opts.abc.four{grid-template-columns:repeat(4,1fr)}.p1img{margin:0 0 12px;text-align:center}.p1img img{width:100%;border-radius:14px;display:block;box-shadow:0 4px 14px rgba(43,33,28,.12);cursor:zoom-in}.p1img small{display:block;color:var(--sub);font-size:12px;margin-top:5px}#p1z{position:fixed;inset:0;z-index:999;background:rgba(255,246,236,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}#p1z img{max-width:100%;max-height:82vh;border-radius:12px}#p1z b{margin-top:14px;background:#FFD43B;color:#2B211C;border-radius:999px;padding:10px 26px;font-size:16px}
+
+.opts button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:var(--fs);text-align:left;padding:12px 14px;display:grid;grid-template-columns:28px 1fr;align-items:center;gap:6px}
+.opts.abc button{grid-template-columns:1fr;text-align:center;font-weight:900;font-size:22px}
+.opts button b{color:var(--coral)}
+.opts button.ok{border-color:var(--ok);background:var(--okbg)}
+.opts button.no{border-color:var(--btn);background:var(--nobg)}
+.idk{margin-top:12px;width:100%;height:44px;border-radius:12px;border:1.5px dashed var(--line);background:none;color:var(--sub);font-weight:700;font-size:14px}
+.exp{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--coral);border-radius:12px;padding:14px 16px;font-size:15px}
+.exp b{display:block;margin-bottom:4px}
+/* result */
+.res{text-align:center;padding:26px 0 10px}
+.big{font-size:56px;font-weight:900;letter-spacing:-2px;color:var(--coral);line-height:1.1}
+.big small{font-size:30px;color:var(--ink)}
+.big em{font-style:normal;font-size:22px;color:var(--ink);margin-left:4px}
+.cap{font-size:14px;color:var(--sub);margin-top:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.split div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.split span{display:block;font-size:13px;color:var(--sub);font-weight:700}
+.split b{font-size:26px;font-weight:900}
+.gap{background:var(--peach);border-radius:14px;padding:14px 16px;font-size:16px;font-weight:800;text-align:left}
+.gap .gn{font-size:22px;font-weight:900;color:var(--coral);margin-left:4px}
+.gap .gs{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-top:2px}
+.h3{font-size:17px;font-weight:900;margin:26px 0 12px}
+.bar{display:grid;grid-template-columns:118px 1fr 36px;gap:10px;align-items:center;font-size:14px;margin-bottom:10px}
+.bar i{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar u{display:block;height:100%;border-radius:9px;background:var(--coral)}
+.bar u.hi{background:var(--ok)}
+.bar b{text-align:right}
+.wn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:15px}
+.wn .wh{font-size:13px;font-weight:800;color:var(--btn)}
+.wn .ws{margin:6px 0;line-height:1.55}
+.wn .wa{font-size:14px;color:var(--sub)}
+.wn .we{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+/* routine */
+.day{display:flex;gap:6px;margin:6px 0 18px}
+.day i{flex:1;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:var(--sub);font-weight:700}
+.day i.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.task{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}
+.task .ic{width:44px;height:44px;border-radius:12px;background:var(--peach);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--btn)}
+.task b{display:block;font-size:16px}
+.task span{font-size:13px;color:var(--sub)}
+.task .go{height:38px;padding:0 14px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:800;font-size:14px}
+.task .go.done{background:var(--okbg);color:var(--ok)}
+.empty{text-align:center;color:var(--sub);padding:34px 10px;font-size:15px}
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);height:66px;padding:0 8px}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:800;color:var(--sub)}
+.tabs button svg{width:24px;height:24px}
+.tabs button.on{color:var(--btn)}
+.tabs button em{font-style:normal;position:relative}
+.tabs .dot{position:absolute;top:-30px;right:-12px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--btn);color:#fff;font-size:11px;display:none;align-items:center;justify-content:center}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(232,71,60,.3);white-space:nowrap;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+
+.tabs .wrap{grid-template-columns:repeat(5,1fr)!important}
+.lcq{background:#FFF9F3;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;color:var(--sub)}
+.lcq b{color:var(--ink)}.lcq .now{color:var(--btn);font-weight:900}
+.pmap{display:grid;gap:10px}
+.pc{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center}
+.pc .pn{width:52px;height:52px;border-radius:14px;background:var(--peach);color:var(--btn);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.pc .pn small{font-size:10px;font-weight:800}
+.pc b{display:block;font-size:16px}.pc span{font-size:13px;color:var(--sub)}
+.pc i{display:block;height:7px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}.pc i u{display:block;height:100%;background:var(--coral)}
+.pc .go{height:38px;padding:0 14px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:800;font-size:14px}
+.pc .go:disabled{background:var(--line);color:var(--sub)}
+.graph{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px 6px}
+.graph svg{width:100%;height:auto;display:block}
+.vc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.vc .vt{display:flex;justify-content:space-between;align-items:center}
+.vc .vw{font-size:21px;font-weight:900}.vc .vm{font-size:15px;font-weight:700;margin-top:2px}
+.vc .vx{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.5}
+.vc .vb{display:flex;gap:6px}
+.vc .vb button{height:34px;padding:0 10px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:800}
+.vc .vb button.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.seg{display:flex;gap:6px;margin-bottom:14px}.seg button{flex:1;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14px}.seg button.on{border-color:var(--btn);color:var(--btn);background:#FFF0E8}
+.plan{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+.plan.best{border-color:var(--btn);position:relative}
+.plan.best::before{content:"가장 많이 고르는";position:absolute;top:-11px;left:14px;background:var(--btn);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+.plan b{font-size:18px}.plan span{display:block;font-size:13px;color:var(--sub)}
+.plan .pr{text-align:right;font-size:22px;font-weight:900}.plan .pr small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.draft{display:inline-block;font-size:11px;font-weight:800;color:#8A5A00;background:#FFF1C2;padding:3px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mrow b{font-weight:800}.mrow button{height:34px;padding:0 12px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px}
+.ask{margin-top:10px;display:grid;gap:8px}.ask textarea{min-height:80px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
+.askbtn{margin-top:10px;background:none;border:0;color:var(--btn);font-weight:800;font-size:14px;text-decoration:underline}
+.ref{font-size:13px;color:var(--sub);line-height:1.7}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <button class="brand" onclick="go('home')"><img src="icon96.png" alt="">토끼토익</button>
+  <div class="hbtn" id="fsBox" style="display:none">
+    <button class="chip" data-fs="16" onclick="setFs(16)">가</button>
+    <button class="chip on" data-fs="17" onclick="setFs(17)">가+</button>
+    <button class="chip" data-fs="19" onclick="setFs(19)">가++</button>
+  </div>
+</div></header>
+
+<!-- 홈 -->
+<main class="wrap view on" id="v-home">
+  <div class="hero">
+    <span class="tag">무료 · 회원가입 없이 3분</span>
+    <h1>3분이면<br><em>내 토익 점수</em>가 보입니다</h1>
+    <p>12문제만 풀면 예상 점수와 약한 파트,<br>내일부터 할 공부 순서까지 알려 드립니다</p>
+    <img class="bun" src="rabbit_s.png" alt="토끼토익">
+    <div class="cta">
+      <button class="btn" onclick="startOb()">무료 3분 진단 시작</button>
+      <button class="btn ghost" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">정식 오픈 알림 받기</button>
+    </div>
+    <span class="small" id="lastLine">결제 정보 묻지 않음 · 공부 화면에 광고 없음</span>
+  </div>
+
+  <section>
+    <div class="eyebrow">불편했던 점, 토끼토익은 이렇게</div>
+    <h2>AI 토익 앱 리뷰 380건에서<br>나온 불편을 먼저 고쳤습니다</h2>
+    <div class="list">
+      <div class="card fx"><div class="q">공부 중간에 뜨는 결제 광고 팝업</div><div class="a">공부 화면에는 광고를 띄우지 않습니다</div></div>
+      <div class="card fx"><div class="q">폰에서 Part 7 지문과 문제를 오가기 불편</div><div class="a">지문은 위에 고정, 손가락으로 밑줄 긋기</div></div>
+      <div class="card fx"><div class="q">해설이 짧거나 틀림</div><div class="a">토익 강사가 검수한 함정 해설</div></div>
+      <div class="card fx"><div class="q">같은 문제가 계속 반복</div><div class="a">맞힌 문제는 빼고, 틀린 문제만 다시</div></div>
+      <div class="card fx"><div class="q">듣기 다시 듣기·일시정지가 안 됨</div><div class="a">연습할 때는 몇 번이든 다시 듣기</div></div>
+      <div class="card fx"><div class="q">글자가 작고 영어 화면으로 바뀜</div><div class="a">글자 크기 3단계 · 화면은 끝까지 한국어</div></div>
+    </div>
+    <p class="note">구글플레이 공개 리뷰 380건 중 별점 4점 이하 112건을 분류한 결과입니다(2026년 11월 24일 조사).</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">하루 루틴</div>
+    <h2>매일 15분,<br>오늘 할 것만 보여 드립니다</h2>
+    <div class="list">
+      <div class="card task"><div class="ic">1</div><div><b>어제 틀린 문제 다시</b><span>오답노트에서 자동으로</span></div></div>
+      <div class="card task"><div class="ic">2</div><div><b>Part 5 문법 6문제</b><span>풀자마자 바로 해설</span></div></div>
+      <div class="card task"><div class="ic">3</div><div><b>Part 2 듣기 4문제</b><span>원어민 음성 · 다시 듣기 무제한</span></div></div>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="eyebrow">정식 오픈 알림</div>
+    <h2>정식 오픈하면 가장 먼저<br>알려 드립니다</h2>
+    <form class="form" onsubmit="return reserve(this)">
+      <input type="text" name="n" placeholder="이름" required>
+      <input type="tel" name="p" placeholder="휴대폰 번호" inputmode="numeric" required>
+      <label><input type="checkbox" required style="width:18px;height:18px"> 오픈 안내 문자 수신에 동의합니다</label>
+      <button class="btn" type="submit">알림 신청하기</button>
+    </form>
+  </section>
+  <footer>토끼토익 · TOKKI TOEIC<br>예상 점수는 자체 문항으로 계산한 값이며 ETS 공식 점수가 아닙니다.<br>사업자 정보는 정식 오픈 때 표기합니다.</footer>
+</main>
+
+<!-- 시작 전 질문 -->
+<main class="wrap view" id="v-ob">
+  <div class="ob" id="ob1">
+    <div class="step-n">1 / 2</div>
+    <h2>목표 점수가 몇 점인가요?</h2>
+    <p class="d">결과에서 목표까지 남은 점수를 계산해 드립니다.</p>
+    <div class="pick" id="tgPick"></div>
+    <button class="btn" id="ob1Next" disabled onclick="ob2()">다음</button>
+  </div>
+  <div class="ob" id="ob2" style="display:none">
+    <div class="step-n">2 / 2</div>
+    <h2>지금 소리를 들을 수 있나요?</h2>
+    <p class="d">듣기(LC) 4문제는 소리가 나옵니다. 이어폰을 꽂으면 더 정확합니다.</p>
+    <div class="pick one">
+      <button onclick="begin(true)"><b>네, 들을 수 있어요</b><small>듣기 4 + 읽기 8 · 약 3분</small></button>
+      <button onclick="begin(false)"><b>지금은 소리를 못 켜요</b><small>읽기 8문제만 · 듣기 점수는 다음에</small></button>
+    </div>
+  </div>
+</main>
+
+<!-- 진단·연습 문제 화면 -->
+<main class="wrap view" id="v-test">
+  <div class="tbar"><div class="row"><span id="tLab"></span><span id="tTime"></span></div><div class="prog"><i id="tProg"></i></div></div>
+  <div id="tBody"></div>
+</main>
+
+<!-- 결과 -->
+<main class="wrap view" id="v-res"></main>
+
+<!-- 루틴 -->
+<main class="wrap view" id="v-rt"></main>
+
+<!-- 오답노트 -->
+<main class="wrap view" id="v-wn"></main>
+<main class="wrap view" id="v-learn"></main>
+<main class="wrap view" id="v-voca"></main>
+<main class="wrap view" id="v-me"></main>
+<main class="wrap view" id="v-pass"></main>
+
+<nav class="tabs"><div class="wrap">
+  <button data-t="home" class="on" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><em>홈</em></button>
+  <button data-t="learn" onclick="go('learn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><em>학습</em></button>
+  <button data-t="rt" onclick="go('rt')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/></svg><em>오늘 루틴</em></button>
+  <button data-t="wn" onclick="go('wn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg><em>오답노트<span class="dot" id="wnDot"></span></em></button>
+  <button data-t="me" onclick="go('me')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><em>내 정보</em></button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 문항 ===== */
+var DIAG=[
+ {id:'d1',t:'lc',p:'LC Part 2 · 의문사',k:'Part 2 듣기',lv:1,au:'audio/st_lc1.mp3',o:['A','B','C'],a:2,
+  s:'Q. When will the new printer be installed?<br>(A) Next to the copier. (B) Yes, it\'s a new model. (C) By Thursday afternoon.',
+  e:'When(언제) 질문에는 시점으로 답합니다. Next to the copier는 Where에 맞는 답이고, Yes/No는 의문사 의문문에 쓸 수 없습니다.'},
+ {id:'d2',t:'lc',p:'LC Part 2 · 제안',k:'Part 2 듣기',lv:2,au:'audio/st_lc2.mp3',o:['A','B','C'],a:1,
+  s:'Q. Why don\'t we order lunch for the meeting?<br>(A) At twelve thirty. (B) That\'s a good idea. (C) Because it was canceled.',
+  e:'Why don\'t we ~?는 이유가 아니라 「~하자」는 제안입니다. 수락(That\'s a good idea)이 정답, Because는 Why만 듣고 고르는 대표 함정.'},
+ {id:'d3',t:'lc',p:'LC Part 2 · 부정의문',k:'Part 2 듣기',lv:3,au:'audio/st_lc3.mp3',o:['A','B','C'],a:2,
+  s:'Q. Isn\'t the keynote speech at ten?<br>(A) A famous economist. (B) Please speak louder. (C) It was moved to eleven.',
+  e:'부정의문문은 사실 확인입니다. 「11시로 옮겨졌다」처럼 새 정보로 답하는 간접 응답이 정답. speech·speak 비슷한 소리 함정에 주의.'},
+ {id:'d4',t:'lc',p:'LC Part 2 · 선택',k:'Part 2 듣기',lv:3,au:'audio/st_lc4.mp3',o:['A','B','C'],a:2,
+  s:'Q. Should I book the hotel now or wait until next week?<br>(A) It\'s a five-star hotel. (B) Yes, I\'ll wait for you. (C) Prices usually go up, so book now.',
+  e:'A or B 선택 의문문에 Yes/No로 답할 수 없습니다. 이유를 대며 하나를 고르는 (C)가 정답.'},
+ {id:'d5',t:'rc',p:'RC Part 5 · 동사 형태',k:'Part 5 문법',lv:1,q:'The marketing team will ___ the results of the customer survey at Friday\'s meeting.',o:['presenting','present','presents','presented'],a:1,e:'조동사 will 뒤에는 동사원형이 옵니다.'},
+ {id:'d6',t:'rc',p:'RC Part 5 · 비교급',k:'Part 5 문법',lv:1,q:'The quarterly sales figures were ___ than the analysts had expected.',o:['highest','highly','higher','high'],a:2,e:'뒤에 than이 있으므로 비교급이 필요합니다.'},
+ {id:'d7',t:'rc',p:'RC Part 5 · 품사',k:'Part 5 품사·어휘',lv:2,q:'Travel expenses will be reimbursed only if the receipts are submitted ___.',o:['promptly','prompted','promptness','prompt'],a:0,e:'수동태(are submitted) 뒤에서 동사를 꾸미는 부사 자리입니다.'},
+ {id:'d8',t:'rc',p:'RC Part 5 · 접속사',k:'Part 5 품사·어휘',lv:2,q:'Please keep your receipt ___ you need to return the item.',o:['as if','so that','even','in case'],a:3,e:'「반품해야 할 경우에 대비해」 영수증을 보관하라는 뜻 → in case(~할 경우에 대비해).'},
+ {id:'d9',t:'rc',p:'RC Part 5 · 관계사',k:'Part 5 문법',lv:3,q:'Participants ___ registered online will receive their badges by e-mail.',o:['whose','which','who','whom'],a:2,e:'선행사가 사람(Participants)이고 뒤에 주어가 빠진 동사(registered)가 오므로 주격 관계대명사 who.'},
+ {id:'d10',t:'rc',p:'RC Part 5 · 당위의 동사원형',k:'Part 5 문법',lv:3,q:'Mr. Ross asked that all trip reports ___ submitted by the end of the month.',o:['to be','being','be','are'],a:2,e:'ask·request·suggest that 뒤에는 (should) 동사원형 → be submitted.'},
+ {id:'d11',t:'rc',p:'RC Part 6 · 문장 넣기',k:'Part 6·7 독해',lv:3,
+  x:'Dear staff,<br>Our team will move to the fifth floor next month. The move is scheduled to take place on the weekend of May 18 so that work is not interrupted. Please pack your personal items in the boxes provided by Friday, May 17. <span class="blank">[ ? ]</span> The IT department will reconnect all computers before Monday morning.',
+  q:'[ ? ] 자리에 가장 알맞은 문장은?',o:['The cafeteria will be closed for renovation.','Our sales increased last quarter.','Please welcome our new manager.','Labels for the boxes are available at the front desk.'],a:3,
+  e:'앞 문장이 「상자에 짐을 싸라」이므로 상자용 라벨 안내가 자연스럽게 이어집니다.'},
+ {id:'d12',t:'rc',p:'RC Part 7 · 패러프레이징',k:'Part 6·7 독해',lv:2,
+  x:'<b>New Employee Orientation</b><br>All employees who joined Brightline Logistics in April are required to attend a one-day orientation on Tuesday, May 7. The morning session will cover company policies and safety rules. In the afternoon, participants will tour the main warehouse. Lunch will be provided.',
+  q:'What will participants do in the afternoon?',o:['Watch a safety video','Meet with clients','Visit a warehouse','Take a written test'],a:2,
+  e:'tour the main warehouse → Visit a warehouse. 본문 표현을 바꿔 말한 패러프레이징이 Part 7의 핵심입니다.'}];
+var P5=[
+ {id:'r1',t:'rc',p:'Part 5 · 시제',k:'Part 5 문법',q:'Ms. Kim ___ the report to the client yesterday.',o:['send','sends','sent','sending'],a:2,e:'yesterday(어제)가 있으므로 과거시제 sent.'},
+ {id:'r2',t:'rc',p:'Part 5 · 대명사',k:'Part 5 문법',q:'All employees must wear ___ ID cards in the building.',o:['they','their','them','theirs'],a:1,e:'명사(ID cards) 앞에는 소유격 their가 옵니다.'},
+ {id:'r3',t:'rc',p:'Part 5 · 전치사 vs 접속사',k:'Part 5 품사·어휘',q:'___ the heavy rain, the outdoor event was held as planned.',o:['Although','Despite','Because','Unless'],a:1,e:'뒤에 명사구(the heavy rain)만 있으므로 전치사 Despite. Although는 뒤에 주어+동사가 와야 합니다.'},
+ {id:'r4',t:'rc',p:'Part 5 · 수동태',k:'Part 5 문법',q:'The package ___ to your office by Friday.',o:['will deliver','will be delivered','delivering','has delivering'],a:1,e:'소포는 배달「되는」 대상이고 뒤에 목적어가 없으므로 수동태 will be delivered.'},
+ {id:'r5',t:'rc',p:'Part 5 · 가정법',k:'Part 5 문법',q:'Had we known about the delay, we ___ a later flight.',o:['book','would book','would have booked','had booked'],a:2,e:'Had we known = If we had known(가정법 과거완료 도치) → 주절은 would have p.p.'},
+ {id:'r6',t:'rc',p:'Part 5 · 어휘',k:'Part 5 품사·어휘',q:'The contract will remain in ___ until December 31.',o:['effect','affect','effective','effecting'],a:0,e:'in effect = 「유효한」. 전치사 in 뒤에는 명사 effect가 옵니다. affect는 동사.'}];
+P5.forEach(function(q){q.lv=2;});
+var P34=[
+ {id:'c1',t:'lc',g:'p3a',au:'audio/tk_p3.mp3',p:'LC Part 3 · 문제점',k:'Part 3·4 듣기',lv:2,q:'What problem does the woman mention?',o:['A brochure has an error.','Printing will finish too late.','A launch has been canceled.','A price has increased.'],a:1,
+  s:'W: The brochures won\'t be printed until the twentieth, and the launch is on the twenty-second.',e:'인쇄는 20일, 출시는 22일 → 인쇄가 너무 늦게 끝나는 게 문제입니다. Part 3 첫 문제는 대부분 「첫 두 줄」에 답이 있습니다.'},
+ {id:'c2',t:'lc',g:'p3a',au:'audio/tk_p3.mp3',p:'LC Part 3 · 제안',k:'Part 3·4 듣기',lv:2,q:'What does the man suggest?',o:['Changing the launch date','Using a different print shop','Printing fewer brochures','Hiring a new designer'],a:1,
+  s:'M: What if we use a different print shop?',e:'What if we ~? = 「~하면 어때요?」 제안 표현. 제안 문제는 What if / Why don\'t we / How about 뒤를 들으면 됩니다.'},
+ {id:'c3',t:'lc',g:'p3a',au:'audio/tk_p3.mp3',p:'LC Part 3 · 다음 행동',k:'Part 3·4 듣기',lv:3,q:'What will the woman do this afternoon?',o:['Visit Main Street','Revise a schedule','Request a price estimate','Send some brochures'],a:2,
+  s:'W: I\'ll call them this afternoon and ask for a price estimate.',e:'마지막 문제는 마지막 줄 I\'ll ~에 답이 있습니다. Main Street는 들린 단어로 만든 함정.'},
+ {id:'c4',t:'lc',g:'p4a',au:'audio/tk_p4.mp3',p:'LC Part 4 · 전화 목적',k:'Part 3·4 듣기',lv:2,q:'Why is the speaker calling?',o:['To schedule a repair','To collect a payment','To announce a new rule','To apologize for noise'],a:0,
+  s:'I\'m calling about the water heater in your unit. Our repair technician will visit…',e:'I\'m calling about ~ 뒤가 전화 목적입니다. 온수기 수리 방문 일정 안내 → 수리 일정을 잡으려고.'},
+ {id:'c5',t:'lc',g:'p4a',au:'audio/tk_p4.mp3',p:'LC Part 4 · 세부 사항',k:'Part 3·4 듣기',lv:2,q:'When will the technician visit?',o:['Tuesday evening','Wednesday morning','Wednesday afternoon','Thursday morning'],a:1,
+  s:'…will visit on Wednesday morning between nine and eleven.',e:'Tuesday evening은 「연락 마감」 시각입니다. 시간이 두 개 나오면 무엇의 시간인지 구별하세요.'},
+ {id:'c6',t:'lc',g:'p4a',au:'audio/tk_p4.mp3',p:'LC Part 4 · 요청',k:'Part 3·4 듣기',lv:3,q:'What should the listener do if the time is inconvenient?',o:['Send an e-mail','Visit the office','Call the management office','Change the time online'],a:2,
+  s:'If that time doesn\'t work for you, just call the management office…',e:'If that time doesn\'t work = 시간이 안 맞으면. 바로 뒤 call the management office가 정답.'}];
+var VOCA=[['submit','제출하다','Please submit the form by Friday.'],['reimburse','(비용을) 갚아 주다','Travel costs will be reimbursed.'],['postpone','연기하다','The meeting was postponed until Monday.'],['estimate','견적(서), 추정','Ask for a price estimate.'],['inventory','재고','We need to check the inventory.'],['renovation','보수 공사','The lobby is closed for renovation.'],['mandatory','의무적인','Attendance is mandatory.'],['candidate','지원자','We interviewed three candidates.'],['expire','만료되다','Your membership expires next month.'],['refund','환불(하다)','You can get a full refund within 7 days.'],['branch','지점','She works at the downtown branch.'],['deadline','마감일','The deadline is May 17.'],['venue','장소','The venue can hold 200 people.'],['merger','합병','The merger was announced today.'],['revenue','수익','Revenue rose by 10 percent.'],['shipment','배송(품)','The shipment arrived late.'],['assign','배정하다','He was assigned to the sales team.'],['promptly','신속하게','Please reply promptly.'],['in effect','유효한','The rule is in effect until December.'],['in case','~할 경우에 대비해','Keep the receipt in case you need it.'],['quarterly','분기의','Quarterly sales were higher.'],['attendee','참석자','Each attendee will get a badge.'],['reserve','예약하다','I reserved a table for six.'],['upcoming','다가오는','Check the upcoming events.'],['approve','승인하다','The budget was approved.'],['facility','시설','The facility opens at 8 a.m.'],['requirement','필요조건','A degree is a requirement.'],['complimentary','무료의','Complimentary coffee is provided.'],['outstanding','미지불의, 뛰어난','Please pay the outstanding balance.'],['relocate','이전하다','The office will relocate next month.']];
+var PARTS=[['1','사진 묘사','LC',['p1_1','p1_2','p1_3','p1_4','p1_5','p1_6']],['2','질의 응답','LC',['d1','d2','d3','d4']],['3','짧은 대화','LC',['c1','c2','c3']],['4','짧은 담화','LC',['c4','c5','c6']],['5','단문 빈칸','RC',['d5','d6','d7','d8','d9','d10','r1','r2','r3','r4','r5','r6']],['6','장문 빈칸','RC',['d11']],['7','독해','RC',['d12']]];
+var P1=[{"id": "p1_1", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 1, "img": "img/tk_p1_1.jpg", "au": "audio/tk_p1_1.mp3", "o": ["A", "B", "C", "D"], "a": 1, "s": "(A) A woman is planting a tree.<br>(B) A woman is watering some plants.<br>(C) Some flowers are being arranged in a vase.<br>(D) She's opening a window.", "e": "물뿌리개로 화분에 물을 주는 중입니다. planting(심기)·arranged in a vase(꽃병 꽂기)는 사진에 없는 동작, window는 사진에 보이는 단어로 만든 함정입니다."}, {"id": "p1_2", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 1, "img": "img/tk_p1_2.jpg", "au": "audio/tk_p1_2.mp3", "o": ["A", "B", "C", "D"], "a": 0, "s": "(A) A man is stacking boxes on a cart.<br>(B) A man is unloading a truck.<br>(C) Some boxes are being opened.<br>(D) A man is sweeping the floor.", "e": "손수레(cart)에 상자를 쌓고 있습니다. truck은 사진에 없고, 상자는 닫혀 있어 being opened도 오답. stack = 쌓다."}, {"id": "p1_3", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 1, "img": "img/tk_p1_3.jpg", "au": "audio/tk_p1_3.mp3", "o": ["A", "B", "C", "D"], "a": 2, "s": "(A) A presenter is pointing at a screen.<br>(B) Some chairs are being stacked.<br>(C) Some people are seated at a table.<br>(D) They're shaking hands.", "e": "네 사람이 테이블에 앉아 있는 상태 묘사 seated가 정답. 화면·악수·의자 쌓기 동작은 사진에 없습니다."}, {"id": "p1_4", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 2, "img": "img/tk_p1_4.jpg", "au": "audio/tk_p1_4.mp3", "o": ["A", "B", "C", "D"], "a": 3, "s": "(A) A man is riding a bicycle.<br>(B) Some bicycles are being repaired.<br>(C) A fence is being painted.<br>(D) Some bicycles are parked along a fence.", "e": "사람 없는 사진은 「사물 + 위치」 문장이 답입니다. be parked along = ~을 따라 세워져 있다. riding·being repaired는 사람이 있어야 하는 동작."}, {"id": "p1_5", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 2, "img": "img/tk_p1_5.jpg", "au": "audio/tk_p1_5.mp3", "o": ["A", "B", "C", "D"], "a": 1, "s": "(A) She's paying at a register.<br>(B) She's reaching for an item on a shelf.<br>(C) Some shelves are being installed.<br>(D) She's pushing a shopping cart.", "e": "선반 위 물건에 손을 뻗는 동작 reaching for가 정답. register(계산대)·cart(카트)는 사진에 없습니다."}, {"id": "p1_6", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 2, "img": "img/tk_p1_6.jpg", "au": "audio/tk_p1_6.mp3", "o": ["A", "B", "C", "D"], "a": 2, "s": "(A) Some people are swimming in the water.<br>(B) A boat is sailing under a bridge.<br>(C) Some boats are docked in a harbor.<br>(D) Some boats are being painted.", "e": "사람 없는 항구 사진 → 배가 정박된 상태 docked가 정답. swimming·bridge는 사진에 없는 것, being painted는 사람이 있어야 하는 진행 동작."}];
+var ALL={};DIAG.concat(P5).concat(P34).concat(P1).forEach(function(q){ALL[q.id]=q;});
+
+/* ===== 저장 ===== */
+function ld(k,d){try{var v=JSON.parse(localStorage.getItem('tk_'+k));return v==null?d:v;}catch(e){return d;}}
+function sv(k,v){try{localStorage.setItem('tk_'+k,JSON.stringify(v));}catch(e){}}
+function today(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10);}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on');},1800);}
+
+/* ===== 화면 이동 ===== */
+var S={target:null,lc:true,set:[],i:0,ans:[],mode:'diag',t0:0,timer:null,au:null};
+function go(v){stopAu();clearInterval(S.timer);
+ document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v);});
+ document.querySelectorAll('.tabs button').forEach(function(b){var tm={test:{diag:'home',rt:'rt',pr:'learn',mock:'learn'}[S.mode],res:S.mode==='mock'?'learn':'home',ob:'home',voca:'learn',pass:'me'};b.classList.toggle('on',b.dataset.t===(tm[v]||v));});
+ document.getElementById('fsBox').style.display=(v==='test')?'flex':'none';
+ if(v==='rt')renderRt();if(v==='learn')renderLearn();if(v==='voca')renderVoca();if(v==='me')renderMe();if(v==='pass')renderPass();if(v==='wn')renderWn();if(v==='home')renderHome();
+ window.scrollTo(0,0);updDot();}
+function setFs(n){document.documentElement.style.setProperty('--fs',n+'px');sv('fs',n);
+ document.querySelectorAll('#fsBox .chip').forEach(function(c){c.classList.toggle('on',+c.dataset.fs===n);});}
+
+/* ===== 시작 전 질문 ===== */
+var TG=[[550,'기업 지원 기본'],[650,'졸업·승진'],[750,'공기업·대기업'],[850,'상위권'],[900,'고득점'],[950,'만점권']];
+function startOb(){S.target=ld('target',null);
+ document.getElementById('tgPick').innerHTML=TG.map(function(t){return '<button data-v="'+t[0]+'" class="'+(S.target===t[0]?'on':'')+'" onclick="pickTg('+t[0]+')">'+t[0]+(t[0]>=900?'+':'')+'<small>'+t[1]+'</small></button>';}).join('');
+ document.getElementById('ob1Next').disabled=!S.target;
+ document.getElementById('ob1').style.display='';document.getElementById('ob2').style.display='none';go('ob');}
+function pickTg(v){S.target=v;sv('target',v);document.querySelectorAll('#tgPick button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===v);});document.getElementById('ob1Next').disabled=false;}
+function ob2(){document.getElementById('ob1').style.display='none';document.getElementById('ob2').style.display='';window.scrollTo(0,0);}
+function begin(lc){S.lc=lc;S.mode='diag';S.set=DIAG.filter(function(q){return lc||q.t==='rc';});startSet();}
+
+/* ===== 문제 풀기 ===== */
+function startSet(){S.i=0;S.ans=[];S.t0=Date.now();clearInterval(S.timer);
+ S.timer=setInterval(tick,1000);go('test');render();tick();}
+function tick(){var s=Math.floor((Date.now()-S.t0)/1000);document.getElementById('tTime').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+function render(){var q=S.set[S.i],n=S.set.length;
+ document.getElementById('tLab').textContent=({diag:'3분 진단 · ',rt:'오늘 루틴 · ',pr:'파트 연습 · ',mock:'미니 모의고사 · '}[S.mode])+(S.i+1)+' / '+n;
+ document.getElementById('tProg').style.width=(S.i/n*100)+'%';
+ var h='<span class="part">'+q.p+'</span>';
+ if(q.g){var grp=ALL_G(q.g);h+='<div class="lcbox"><button class="play" id="playBtn" onclick="playAu()">▶ 대화 듣기</button><p>한 대화에 문제 3개가 나옵니다. 듣기 전에 아래 문제 3개를 먼저 읽어 두세요.<br>'+(S.mode==='mock'?'실전처럼 한 번만 들려 드립니다.':'다시 듣기는 몇 번이든 됩니다.')+'</p></div>'
+  +'<div class="lcq">'+grp.map(function(g,j){return '<div class="'+(g.id===q.id?'now':'')+'">'+(j+1)+'. '+g.q+'</div>';}).join('')+'</div><div class="q">'+q.q+'</div>';}
+ else if(q.img){h+='<div class="p1img"><img src="'+q.img+'" alt="Part 1 사진" onclick="p1Zoom(this.src)"><small>사진을 누르면 크게 보입니다</small></div><div class="lcbox"><button class="play" id="playBtn" onclick="playAu()">▶ 문장 듣기</button><p>사진을 설명하는 문장 (A)(B)(C)(D)가 소리로만 나옵니다.<br>사진을 가장 잘 묘사한 문장을 고르세요.</p></div>';}
+ else if(q.t==='lc'){h+='<div class="lcbox"><button class="play" id="playBtn" onclick="playAu()">▶ 문제 듣기</button><p>질문 하나와 대답 (A)(B)(C)가 소리로만 나옵니다.<br>다시 듣기는 몇 번이든 됩니다.</p></div>';}
+ else{if(q.x)h+='<div class="psg" id="psg">'+q.x+'</div>';h+='<div class="q">'+q.q+'</div>';}
+ var abc=q.t==='lc'&&!q.g;h+='<div class="opts'+(abc?' abc':'')+(abc&&q.o.length===4?' four':'')+'">'+q.o.map(function(o,i){return '<button onclick="pick('+i+',this)">'+(abc?o:'<b>'+String.fromCharCode(65+i)+'</b><span>'+o+'</span>')+'</button>';}).join('')+'</div>';
+ if(S.mode==='diag')h+='<button class="idk" onclick="pick(-1)">잘 모르겠어요 (찍지 않기)</button>';
+ h+='<div id="after"></div>';
+ document.getElementById('tBody').innerHTML=h;window.scrollTo(0,0);
+ if(q.x)enableMark();
+ var prev=S.set[S.i-1];if(q.t==='lc'&&!(q.g&&prev&&prev.g===q.g))setTimeout(playAu,350);}
+function p1Zoom(u){var z=document.createElement('div');z.id='p1z';z.innerHTML='<img src="'+u+'" alt=""><b>닫기</b>';z.onclick=function(){z.remove();};document.body.appendChild(z);}
+function stopAu(){try{if(S.au){S.au.pause();S.au=null;}}catch(e){}}
+function playAu(){var q=S.set[S.i];if(S.mode==='mock'&&q.g&&S.played===q.g)return;stopAu();var b=document.getElementById('playBtn');S.played=q.g||null;
+ try{S.au=new Audio(q.au);if(b)b.textContent='🔊 듣는 중…';
+  S.au.onended=function(){var b=document.getElementById('playBtn');if(b)b.textContent=S.mode==='mock'&&q.g?'✓ 들었습니다':'↻ 다시 듣기';if(b&&S.mode==='mock'&&q.g)b.disabled=true;};
+  S.au.play().catch(function(){if(b)b.textContent='▶ 문제 듣기';});}catch(e){}}
+function pick(i,el){var q=S.set[S.i];if(S.lock)return;
+ if(S.mode==='diag'||S.mode==='mock'){S.ans.push(i);next();return;}
+ /* 루틴: 바로 채점·해설 */
+ S.lock=true;S.ans.push(i);var ok=i===q.a;
+ var bs=document.querySelectorAll('.opts button');bs[q.a].classList.add('ok');if(!ok&&i>=0)bs[i].classList.add('no');
+ markWrong(q.id,ok);stat(q.id,ok);
+ document.getElementById('after').innerHTML='<div class="exp"><b>'+(ok?'정답입니다':'정답은 '+(q.t==='lc'&&!q.g?q.o[q.a]:String.fromCharCode(65+q.a))+'입니다')+'</b>'+(q.s?'<div style="margin-bottom:6px;color:var(--sub)">'+q.s+'</div>':'')+q.e+'<br><button class="askbtn" onclick="askBox(\''+q.id+'\')">해설이 이해 안 되면 → 질문하기</button><div id="askArea"></div></div>'
+  +'<button class="btn" style="margin-top:14px" onclick="S.lock=false;next()">'+(S.i+1<S.set.length?'다음 문제':(S.mode==='rt'?'오늘 루틴 마치기':'연습 마치기'))+'</button>';
+ document.getElementById('after').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function next(){var q=S.set[S.i],n=S.set[S.i+1];if(!(q&&n&&q.g&&q.g===n.g))stopAu();S.i++;if(S.i<S.set.length)render();else finish();}
+function enableMark(){var p=document.getElementById('psg');
+ p.addEventListener('mouseup',doMark);p.addEventListener('touchend',function(){setTimeout(doMark,50);});}
+function doMark(){var s=window.getSelection();if(!s||s.isCollapsed)return;
+ try{var r=s.getRangeAt(0);if(!document.getElementById('psg').contains(r.commonAncestorContainer))return;var m=document.createElement('mark');r.surroundContents(m);s.removeAllRanges();}catch(e){}}
+
+/* ===== 오답노트 ===== */
+function markWrong(id,ok){var w=ld('wrong',{});
+ if(ok){if(w[id]){w[id].fix=(w[id].fix||0)+1;if(w[id].fix>=2)delete w[id];}}
+ else{w[id]={d:today(),n:((w[id]||{}).n||0)+1,fix:0};}
+ sv('wrong',w);updDot();}
+function updDot(){var n=Object.keys(ld('wrong',{})).length,d=document.getElementById('wnDot');d.textContent=n;d.style.display=n?'flex':'none';}
+
+/* ===== 진단 채점 ===== */
+function finish(){clearInterval(S.timer);var sec=Math.floor((Date.now()-S.t0)/1000);
+ if(S.mode==='rt'){var r=ld('rt',{});r[today()]=true;sv('rt',r);toast('오늘 루틴 완료! 내일 또 만나요');go('rt');return;}
+ if(S.mode==='pr'){var c=S.set.filter(function(q,i){return S.ans[i]===q.a;}).length;toast(S.set.length+'문제 중 '+c+'문제 정답');go('learn');return;}
+ var mock=S.mode==='mock';
+ var w={lc:[0,0],rc:[0,0]},ks={},bad=[];
+ S.set.forEach(function(q,i){var ok=S.ans[i]===q.a;w[q.t][1]+=q.lv;if(ok)w[q.t][0]+=q.lv;ks[q.k]=ks[q.k]||[0,0];ks[q.k][1]++;if(ok)ks[q.k][0]++;else bad.push(i);markWrong(q.id,ok);stat(q.id,ok);});
+ var lc=S.lc?Math.round((100+w.lc[0]/w.lc[1]*395)/5)*5:null,rc=Math.round((80+w.rc[0]/w.rc[1]*415)/5)*5;
+ var tot=S.lc?lc+rc:rc*2,lo=Math.max(10,Math.round((tot-40)/10)*10),hi=Math.min(990,Math.round((tot+40)/10)*10);
+ var hist=ld('hist',[]);hist.push({d:today(),lo:lo,hi:hi,lc:lc,rc:rc,tg:S.target,m:mock?1:0});sv('hist',hist);
+ var weak=Object.keys(ks).filter(function(k){return ks[k][0]<ks[k][1];}).sort(function(a,b){return ks[a][0]/ks[a][1]-ks[b][0]/ks[b][1];})[0];
+ var mid=Math.round((lo+hi)/2),gap=S.target?S.target-mid:0;
+ var h='<div class="res"><div class="eyebrow">'+(mock?'미니 모의고사 결과':'진단 결과')+' · '+(S.set.length-bad.length)+' / '+S.set.length+' 정답 · '+Math.floor(sec/60)+'분 '+sec%60+'초</div>'
+  +'<div class="big">'+lo+'<small>~</small>'+hi+'<em>점</em></div><div class="cap">예상 점수대'+(S.lc?'':' (읽기 점수로 추정)')+'</div>'
+  +'<div class="split"><div><span>LC 듣기</span><b>'+(S.lc?lc:'—')+'</b></div><div><span>RC 읽기</span><b>'+rc+'</b></div></div>'
+  +(S.target?'<div class="gap">'+(gap>0?'목표 '+S.target+'점까지 <span class="gn">+'+gap+'점</span>':'목표 '+S.target+'점 <span class="gn">이미 도달권</span>')
+   +'<span class="gs">'+(gap>0?'하루 15분 루틴으로 약한 파트부터 채웁니다':'실전 모의고사로 점수를 굳힐 단계입니다')+'</span></div>':'')+'</div>'
+  +'<div class="h3">파트별 정답률</div>'+Object.keys(ks).map(function(k){var v=ks[k],p=Math.round(v[0]/v[1]*100);
+   return '<div class="bar"><span>'+k+'</span><i><u class="'+(p>=80?'hi':'')+'" style="width:'+Math.max(p,4)+'%"></u></i><b>'+v[0]+'/'+v[1]+'</b></div>';}).join('')
+  +'<div class="card" style="margin-top:6px"><b>가장 먼저 잡을 곳 → <span class="em">'+(weak||'실전 모의고사')+'</span></b></div>'
+  +'<div class="cta" style="margin-top:18px"><button class="btn" onclick="startRt()">오늘 루틴 바로 시작 (15분)</button><button class="btn ghost" onclick="go(\'wn\')">틀린 문제 해설 보기 ('+bad.length+')</button></div>';
+ if(bad.length)h+='<div class="h3">오답 해설</div>'+bad.map(function(i){return wnCard(S.set[i],S.ans[i]);}).join('');
+ h+='<p class="note" style="margin:14px 0 26px">※ '+S.set.length+'문항 자체 문항 기준 예상치입니다. ETS 공식 점수와 다를 수 있습니다.</p>';
+ document.getElementById('v-res').innerHTML=h;go('res');}
+function wnCard(q,my){var ans=function(i){return i<0||i==null?'모르겠어요':(q.t==='lc'&&!q.g?q.o[i]:String.fromCharCode(65+i)+'. '+q.o[i]);};
+ return '<div class="wn"><div class="wh">'+q.p+'</div><div class="ws">'+(q.g?'<div style="color:var(--sub);font-size:14px;margin-bottom:6px">'+q.s+'</div>'+q.q+'<br><span style="font-size:14px">'+q.o.map(function(o,i){return String.fromCharCode(65+i)+'. '+o;}).join(' · ')+'</span>':q.s||((q.x?'<div style="color:var(--sub);font-size:14px;margin-bottom:6px">'+q.x+'</div>':'')+q.q))+'</div>'
+  +'<div class="wa">정답 <b>'+ans(q.a)+'</b>'+(my!==undefined?' · 고른 답 '+ans(my):'')+'</div><div class="we">'+q.e+'</div></div>';}
+
+/* ===== 오늘 루틴 ===== */
+function rtSet(){var w=Object.keys(ld('wrong',{})).slice(0,4).map(function(id){return ALL[id];}).filter(Boolean);
+ var ids=w.map(function(q){return q.id;});
+ var p5=P5.filter(function(q){return ids.indexOf(q.id)<0;});
+ var lc=DIAG.filter(function(q){return q.t==='lc'&&ids.indexOf(q.id)<0;}).slice(0,2);
+ return w.concat(p5).concat(lc).slice(0,10);}
+function startRt(){S.mode='rt';S.set=rtSet();startSet();}
+function renderRt(){var r=ld('rt',{}),done=!!r[today()],wn=Object.keys(ld('wrong',{})).length,hist=ld('hist',[]);
+ var days='',d0=new Date(Date.now()+9*3600e3),streak=0,k;
+ for(k=6;k>=0;k--){var d=new Date(d0-k*864e5),key=d.toISOString().slice(0,10);days+='<i class="'+(r[key]?'on':'')+'">'+'일월화수목금토'[d.getUTCDay()]+'<br>'+d.getUTCDate()+'</i>';}
+ for(k=0;k<365;k++){var kk=new Date(d0-k*864e5).toISOString().slice(0,10);if(r[kk])streak++;else if(k>0)break;}
+ var last=hist[hist.length-1];
+ document.getElementById('v-rt').innerHTML='<div class="ob"><div class="eyebrow">오늘 루틴</div><h2>'+(done?'오늘 루틴 끝! 🥕':'오늘은 15분만 하면 됩니다')+'</h2>'
+  +'<p class="d" style="color:var(--sub);margin-bottom:8px">'+(streak?streak+'일 연속 하는 중':'첫날을 시작해 보세요')+(last?' · 최근 예상 '+last.lo+'~'+last.hi+'점':'')+'</p>'
+  +'<div class="day">'+days+'</div>'
+  +'<div class="list">'
+  +'<div class="card task"><div class="ic">1</div><div><b>틀린 문제 다시</b><span>'+(wn?'오답노트 '+Math.min(wn,4)+'문제':'틀린 문제가 없어요')+'</span></div></div>'
+  +'<div class="card task"><div class="ic">2</div><div><b>Part 5 문법</b><span>풀자마자 바로 해설</span></div></div>'
+  +'<div class="card task"><div class="ic">3</div><div><b>Part 2 듣기</b><span>다시 듣기 무제한</span></div></div></div>'
+  +'<div style="margin-top:18px">'+(hist.length?'<button class="btn'+(done?' soft':'')+'" onclick="startRt()">'+(done?'한 번 더 풀기':'오늘 루틴 시작')+'</button>':'<button class="btn" onclick="startOb()">먼저 3분 진단부터</button><span class="small">진단 결과로 루틴이 만들어집니다</span>')+'</div></div>';}
+
+function renderWn(){var w=ld('wrong',{}),ids=Object.keys(w);
+ document.getElementById('v-wn').innerHTML='<div class="ob"><div class="eyebrow">오답노트</div><h2>틀린 문제 '+ids.length+'개</h2>'
+  +'<p class="d" style="color:var(--sub)">루틴에서 두 번 연속 맞히면 자동으로 빠집니다.</p>'
+  +(ids.length?ids.map(function(id){var q=ALL[id];return q?wnCard(q):'';}).join('')+'<button class="btn" style="margin-top:8px" onclick="startRt()">오답 다시 풀기</button>'
+   :'<div class="empty">아직 틀린 문제가 없어요.<br>3분 진단을 먼저 풀어 보세요.</div><button class="btn" onclick="startOb()">무료 3분 진단 시작</button>')+'</div>';}
+
+function renderHome(){var h=ld('hist',[]),l=h[h.length-1];
+ document.getElementById('lastLine').innerHTML=l?'지난 진단 <b>'+l.lo+'~'+l.hi+'점</b> ('+l.d.slice(5).replace('-','/')+') · <a href="#" onclick="startOb();return false" style="color:var(--btn)">다시 풀기</a>':'결제 정보 묻지 않음 · 공부 화면에 광고 없음';}
+function reserve(f){var p=f.p.value.replace(/\D/g,'');if(p.length<10){toast('휴대폰 번호를 확인해 주세요');return false;}
+ var r=ld('reserve',[]);r.push({n:f.n.value,p:p,d:today()});sv('reserve',r);
+ f.querySelector('button').textContent='신청되었습니다 ✓';f.querySelector('button').disabled=true;toast('정식 오픈 때 문자로 알려 드릴게요');return false;}
+
+
+/* ===== 학습: 리포트 · 파트 지도 · 모의고사 ===== */
+function ALL_G(g){return P34.filter(function(x){return x.g===g;});}
+function stat(id,ok){var t=ld('stat',{});t[id]=t[id]||[0,0];t[id][1]++;if(ok)t[id][0]++;sv('stat',t);}
+function partRate(ids){var t=ld('stat',{}),c=0,n=0,seen=0;ids.forEach(function(id){if(t[id]){c+=t[id][0];n+=t[id][1];seen++;}});return {p:n?Math.round(c/n*100):null,seen:seen};}
+function graph(h){if(!h.length)return '<div class="empty" style="padding:18px">진단을 풀면 점수 그래프가 그려집니다.</div>';
+ var pts=h.slice(-8),W=320,H=150,x0=34,y0=14,ys=function(v){return y0+(990-v)/(990-10)*(H-36);},lx=function(i){return x0+(pts.length<2?(W-x0-14)/2:i*(W-x0-14)/(pts.length-1));};
+ var tg=pts[pts.length-1].tg,g='<svg viewBox="0 0 '+W+' '+H+'">';
+ [200,500,800].forEach(function(v){g+='<line x1="'+x0+'" x2="'+(W-6)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="#F1DCCB"/><text x="4" y="'+(ys(v)+4)+'" font-size="10" fill="#7A6A60">'+v+'</text>';});
+ if(tg)g+='<line x1="'+x0+'" x2="'+(W-6)+'" y1="'+ys(tg)+'" y2="'+ys(tg)+'" stroke="#1E9E6A" stroke-dasharray="4 4"/><text x="'+(W-8)+'" y="'+(ys(tg)-4)+'" font-size="10" fill="#1E9E6A" text-anchor="end">목표 '+tg+'</text>';
+ pts.forEach(function(p,i){g+='<rect x="'+(lx(i)-4)+'" y="'+ys(p.hi)+'" width="8" height="'+Math.max(2,ys(p.lo)-ys(p.hi))+'" rx="4" fill="#FFE3CF"/>';});
+ g+='<polyline fill="none" stroke="#FF5A4E" stroke-width="2.5" points="'+pts.map(function(p,i){return lx(i)+','+ys((p.lo+p.hi)/2);}).join(' ')+'"/>';
+ pts.forEach(function(p,i){var m=(p.lo+p.hi)/2;g+='<circle cx="'+lx(i)+'" cy="'+ys(m)+'" r="4" fill="#FF5A4E"/><text x="'+lx(i)+'" y="'+(H-6)+'" font-size="10" fill="#7A6A60" text-anchor="middle">'+p.d.slice(5).replace('-','/')+(p.m?'·모':'')+'</text>';});
+ return '<div class="graph">'+g+'</svg></div>';}
+function renderLearn(){var h=ld('hist',[]),l=h[h.length-1];
+ var x='<div class="ob"><div class="eyebrow">점수 리포트</div><h2>'+(l?'최근 예상 <span class="em">'+l.lo+'~'+l.hi+'점</span>':'아직 기록이 없어요')+'</h2>'
+  +'<p class="d">막대 = 예상 점수 범위 · 선 = 가운데 값'+(l&&l.tg?' · 초록 점선 = 목표':'')+'</p>'+graph(h)
+  +(h.length>1?'<p class="note">한 번의 결과로 일희일비하지 않도록, 범위(±40점)와 추세로 보여 드립니다.</p>':'')
+  +'<div class="h3">파트별 지도</div><div class="pmap">'
+  +PARTS.map(function(P){var r=partRate(P[3]),none=!P[3].length;
+   return '<div class="card pc"><div class="pn"><small>'+P[2]+'</small>'+P[0]+'</div><div><b>Part '+P[0]+' · '+P[1]+'</b><span>'+(none?'문항 준비 중':P[3].length+'문항 · '+(r.p==null?'아직 안 풀었어요':'정답률 '+r.p+'%'))+'</span><i><u style="width:'+(r.p||0)+'%;'+(r.p>=80?'background:var(--ok)':'')+'"></u></i></div>'
+    +'<button class="go" '+(none?'disabled':'')+' onclick="startPart(\''+P[0]+'\')">'+(none?'준비 중':'풀기')+'</button></div>';}).join('')+'</div>'
+  +'<div class="h3">실전 연습</div><div class="list">'
+  +'<div class="card task"><div class="ic">모</div><div><b>미니 모의고사 24문항</b><span>약 12분 · 해설은 끝나고 한꺼번에 · 대화 듣기는 한 번만</span></div><button class="go" onclick="startMock()">시작</button></div>'
+  +'<div class="card task"><div class="ic">단</div><div><b>빈출 단어장 '+VOCA.length+'개</b><span>뜻 · 예문 · 발음 듣기 · 외운 단어 표시</span></div><button class="go" onclick="go(\'voca\')">열기</button></div></div>'
+  +'<p class="note" style="margin-bottom:20px">정식판 목표: 파트별 문제은행 1,000문항 · 실전 모의고사 200문항(시안에는 대표 문항만 들어 있습니다).</p></div>';
+ document.getElementById('v-learn').innerHTML=x;}
+function startPart(n){var P=PARTS.filter(function(p){return p[0]===n;})[0];S.mode='pr';S.set=P[3].map(function(id){return ALL[id];});startSet();}
+function startMock(){S.mode='mock';S.lc=true;S.target=ld('target',null);S.played=null;S.set=P1.slice(0,2).concat(DIAG.slice(0,4)).concat(P34).concat(DIAG.slice(4,10)).concat(P5).concat(DIAG.slice(10));startSet();}
+
+/* ===== 단어장 ===== */
+var VF='all';
+function speak(w){try{var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast('이 기기에서는 발음 듣기가 안 됩니다');}}
+function vMark(i){var m=ld('voca',{});if(m[i])delete m[i];else m[i]=1;sv('voca',m);renderVoca();}
+function renderVoca(){var m=ld('voca',{}),n=Object.keys(m).length;
+ var list=VOCA.map(function(v,i){return [v,i];}).filter(function(x){return VF==='all'||(VF==='left'?!m[x[1]]:m[x[1]]);});
+ document.getElementById('v-voca').innerHTML='<div class="ob"><div class="eyebrow">빈출 단어장</div><h2>'+VOCA.length+'개 중 <span class="em">'+n+'개</span> 외웠어요</h2>'
+  +'<div class="seg">'+[['all','전체'],['left','안 외운 것'],['done','외운 것']].map(function(t){return '<button class="'+(VF===t[0]?'on':'')+'" onclick="VF=\''+t[0]+'\';renderVoca()">'+t[1]+'</button>';}).join('')+'</div>'
+  +(list.length?list.map(function(x){var v=x[0],i=x[1];return '<div class="vc"><div class="vt"><div><div class="vw">'+v[0]+'</div><div class="vm">'+v[1]+'</div></div><div class="vb"><button onclick="speak(\''+v[0]+'\')">🔊</button><button class="'+(m[i]?'on':'')+'" onclick="vMark('+i+')">'+(m[i]?'외웠어요 ✓':'외웠어요')+'</button></div></div><div class="vx">'+v[2]+'</div></div>';}).join(''):'<div class="empty">여기에 해당하는 단어가 없어요.</div>')
+  +'<button class="btn ghost" style="margin:8px 0 20px" onclick="go(\'learn\')">학습으로 돌아가기</button></div>';}
+
+/* ===== 해설 질문 ===== */
+function askBox(id){document.getElementById('askArea').innerHTML='<div class="ask"><textarea id="askT" placeholder="예) 왜 (B)는 안 되나요?"></textarea><button class="btn soft" style="height:46px;font-size:16px" onclick="askSend(\''+id+'\')">질문 남기기</button></div>';document.getElementById('askT').focus();}
+function askSend(id){var t=document.getElementById('askT').value.trim();if(!t){toast('궁금한 점을 적어 주세요');return;}var a=ld('ask',[]);a.push({id:id,t:t,d:today()});sv('ask',a);document.getElementById('askArea').innerHTML='<div class="note">질문이 저장됐습니다. 정식판에서는 AI 튜터가 바로 답하고, 강사가 한 번 더 확인합니다.</div>';}
+
+/* ===== 내 정보 · 이용권 ===== */
+function renderMe(){var tg=ld('target',null),h=ld('hist',[]),a=ld('ask',[]),fs=ld('fs',17);
+ document.getElementById('v-me').innerHTML='<div class="ob"><div class="eyebrow">내 정보</div><h2>베타 체험 중</h2><p class="d">회원가입 없이 이 기기에만 기록됩니다. 정식판에서는 카카오 로그인으로 어느 폰에서든 이어집니다.</p>'
+  +'<div class="card" style="padding:4px 16px">'
+  +'<div class="mrow"><span>목표 점수</span><span><b>'+(tg?tg+'점':'미설정')+'</b> <button onclick="startOb()">바꾸기</button></span></div>'
+  +'<div class="mrow"><span>진단·모의고사 기록</span><b>'+h.length+'회</b></div>'
+  +'<div class="mrow"><span>남긴 질문</span><b>'+a.length+'개</b></div>'
+  +'<div class="mrow"><span>글자 크기</span><span>'+[[16,'가'],[17,'가+'],[19,'가++']].map(function(f){return '<button style="'+(fs===f[0]?'border-color:var(--btn);color:var(--btn)':'')+'" onclick="setFs('+f[0]+');renderMe()">'+f[1]+'</button>';}).join(' ')+'</span></div>'
+  +'<div class="mrow" style="border:0"><span>이용권</span><span><b>무료 체험</b> <button onclick="go(\'pass\')">보기</button></span></div></div>'
+  +(a.length?'<div class="h3">내가 남긴 질문</div>'+a.slice(-5).reverse().map(function(q){var x=ALL[q.id];return '<div class="wn"><div class="wh">'+(x?x.p:'')+' · '+q.d.slice(5).replace('-','/')+'</div><div class="ws">'+q.t+'</div><div class="wa">답변 대기 · 정식판에서 AI 튜터가 답합니다</div></div>';}).join(''):'')
+  +'<div class="h3">도움말</div><div class="card ref">· 예상 점수는 자체 문항으로 계산한 값이며 ETS 공식 점수가 아닙니다.<br>· 공부 화면에는 광고·결제 팝업을 띄우지 않습니다.<br>· 기록 지우기는 이 기기에서만 지워집니다.</div>'
+  +'<button class="btn ghost" style="margin:16px 0 20px" onclick="if(confirmReset())renderMe()">이 기기의 학습 기록 지우기</button></div>';}
+function confirmReset(){var b=event.target;if(b.dataset.c){['wrong','hist','rt','stat','ask','voca','target'].forEach(function(k){localStorage.removeItem('tk_'+k);});updDot();toast('기록을 지웠습니다');return true;}b.dataset.c=1;b.textContent='한 번 더 누르면 지워집니다';return false;}
+function renderPass(){document.getElementById('v-pass').innerHTML='<div class="ob"><div class="eyebrow">이용권</div><h2>필요한 만큼만,<br>자동결제 없이</h2><p class="d">끝나는 날 자동으로 결제되지 않습니다. 더 하고 싶을 때만 다시 고르세요.</p>'
+  +'<div class="list">'
+  +'<div class="plan"><div><b>30일</b><span>파트 연습 · 오답노트 · 단어장 · 모의고사</span></div><div class="pr">69,000<small>원</small></div></div>'
+  +'<div class="plan best"><div><b>90일</b><span>시험 한 번 준비에 맞는 기간</span></div><div class="pr">139,000<small>월 46,300원꼴</small></div></div>'
+  +'<div class="plan"><div><b>1년</b><span>목표 점수까지 여유 있게</span></div><div class="pr">249,000<small>월 20,750원꼴</small></div></div></div>'
+  +'<p class="note">가격안 <span class="draft">결정 전</span> 대표님 확정 후 바뀔 수 있습니다. 산본글로벌어학원 수강생 50% 할인안 포함.</p>'
+  +'<button class="btn" style="margin-top:16px" onclick="toast(\'정식 오픈 때 결제가 열립니다\')">정식 오픈 때 결제 열림</button>'
+  +'<div class="h3">환불 기준 <span class="draft">초안 · 검토 전</span></div><div class="card ref">'
+  +'· 결제 후 7일 안에 문제를 하나도 풀지 않았다면 전액 환불<br>· 이용을 시작했다면 남은 날짜만큼 계산해 환불(이용한 날짜와 위약금 10%를 뺀 금액)<br>· 환불은 내 정보 → 문의에서 신청, 영업일 3일 안에 처리<br>· 자동결제가 없어 「모르고 결제됐다」가 생기지 않습니다</div>'
+  +'<button class="btn ghost" style="margin:16px 0 20px" onclick="go(\'me\')">내 정보로 돌아가기</button></div>';}
+
+setFs(ld('fs',17));renderHome();updDot();
+</script>
+</body>
+</html>
