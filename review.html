@@ -52,7 +52,7 @@ h+='<ol>'+q.o.map(function(o,j){return '<li class="'+(j==q.a?'ans':'')+'"><b>('+
 if(q.s)h+='<div class="s"><b>대본</b><br>'+q.s+'</div>';
 h+='<div class="e"><b>해설</b><br>'+q.e+'</div>';
 h+='<div class="btns"><button class="b1" onclick="mark(\''+q.id+'\',\'OK\')">OK</button><button class="b2" onclick="mark(\''+q.id+'\',\'수정\')">수정</button><button class="b3" onclick="mark(\''+q.id+'\',\'삭제\')">삭제</button></div>';
-h+='<textarea placeholder="고칠 점 (예: 보기 C가 더 자연스러움)" oninput="note(\''+q.id+'\',this.value)"></textarea>';
+h+='<textarea placeholder="더할 내용·고칠 점만 적어 주세요 (전체를 다시 쓰지 않으셔도 됩니다 — 해설에 합쳐 다시 정리합니다)" oninput="note(\''+q.id+'\',this.value)"></textarea>';
 d.innerHTML=h;m.appendChild(d);var s=S[q.id];if(s){if(s.v)paint(q.id,s.v);if(s.n)d.querySelector('textarea').value=s.n}});
 function paint(id,v){var d=document.getElementById('c_'+id);d.className='c '+({OK:'ok','수정':'fix','삭제':'del'}[v]);
 d.querySelectorAll('.btns button').forEach(function(b){b.classList.toggle('on',b.textContent==v)})}

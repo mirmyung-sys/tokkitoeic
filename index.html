@@ -6,7 +6,7 @@
 <title>토끼토익 · 3분이면 내 토익 점수가 보입니다</title>
 <meta name="description" content="12문제, 3분이면 예상 토익 점수와 가장 약한 파트를 알려 드립니다. 가입·결제 정보 없이 무료 진단. 공부 화면 광고 없음, 자동결제 없음.">
 <meta property="og:title" content="토끼토익 · 3분이면 내 토익 점수가 보입니다">
-<meta property="og:description" content="AI 토익 앱 리뷰 380건에서 나온 불편을 먼저 고친 토익 앱. 무료 3분 진단.">
+<meta property="og:description" content="공부 화면 광고 없음, 자동결제 없음. 3분이면 내 토익 점수가 보이는 토끼토익. 무료 3분 진단.">
 <meta property="og:image" content="https://tokkitoeic.com/rabbit_s.png">
 <meta name="theme-color" content="#FF5A4E">
 <link rel="icon" href="/icon96.png">
@@ -221,7 +221,7 @@ footer b{color:var(--ink)}
 <header class="nav"><div class="wrap">
   <a class="logo" href="/"><img src="/rabbit_s.png" alt="">토끼토익</a>
   <nav class="menu">
-    <a href="#try">한 문제 풀어보기</a><a href="#fix">리뷰 380건</a><a href="#how">공부 방법</a><a href="#feat">학습 기능</a><a href="#pass">이용권</a><a href="#faq">자주 묻는 질문</a>
+    <a href="#try">한 문제 풀어보기</a><a href="#show">990 쇼룸</a><a href="#fix">고친 것</a><a href="#how">공부 방법</a><a href="#feat">학습 기능</a><a href="#pass">이용권</a><a href="#faq">자주 묻는 질문</a>
   </nav>
   <a class="btn p sm" href="/app/#diag">무료 진단</a>
 </div></header>
@@ -264,6 +264,144 @@ footer b{color:var(--ink)}
 </div></div>
 
 
+<section id="show" style="padding:30px 0 10px"><style>
+ #show{--co:#FF5A4E;--bt:#E8473C;--ch:#2B211C;--cr:#FFF6EC;--ln:#F1E2D3;--mu:#8A7A70}
+.tk-show{max-width:1220px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+/* stage frame */
+.tk-frame{background:#fff;border-radius:20px;box-shadow:0 30px 60px -20px rgba(120,70,40,.25);overflow:hidden;border:1px solid var(--ln)}
+.tk-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#FBF1E6;border-bottom:1px solid var(--ln)}
+.tk-dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#E6D3C1;margin-right:5px}
+.tk-url{background:#fff;border-radius:6px;padding:4px 12px;font-size:12px;color:var(--mu);min-width:150px}
+.tk-steps{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.tk-steps b{font-size:11.5px;font-weight:600;color:#B9A898;padding:4px 7px;border-radius:6px;transition:.3s}
+.tk-steps b.on{color:var(--ch)} .tk-steps b.now{background:var(--co);color:#fff}
+.tk-stage{position:relative;height:440px;background:linear-gradient(180deg,#FFF9F2,#FFEBDD);overflow:hidden}
+/* start switch */
+.tk-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5;transition:opacity .5s}
+.tk-sw{width:110px;height:56px;border-radius:30px;background:#E9DCCF;position:relative;cursor:pointer;border:0;box-shadow:inset 0 2px 6px rgba(0,0,0,.08)}
+.tk-sw::after{content:'';position:absolute;left:5px;top:5px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:.35s}
+.tk-sw.on{background:var(--co)} .tk-sw.on::after{left:59px}
+.tk-start h3{font-size:19px} .tk-start p{font-size:12.5px;color:var(--mu)}
+/* score track */
+.tk-track{position:absolute;left:28px;right:28px;bottom:34px;height:10px;border-radius:6px;background:#F3DCCB;opacity:0;transition:opacity .5s}
+.tk-fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#FFB199,var(--co));transition:width 1s cubic-bezier(.4,1.4,.6,1)}
+.tk-ticks{position:absolute;left:28px;right:28px;bottom:12px;display:flex;justify-content:space-between;font-size:10.5px;color:#B9A898;opacity:0;transition:.5s}
+.tk-rab{position:absolute;bottom:40px;left:28px;width:54px;transform:translateX(-50%);transition:left 1s cubic-bezier(.4,1.4,.6,1);opacity:0;z-index:3}
+.tk-rab img{width:100%;display:block;animation:hop .55s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-8px)}}
+.tk-score{position:absolute;left:28px;bottom:58px;text-align:left;opacity:0;transition:.4s}
+.tk-score small{display:block;font-size:11px;color:var(--mu)} .tk-score strong{font-size:44px;font-weight:800;letter-spacing:-1px;color:var(--co)}
+/* cards that build up */
+.tk-card{position:absolute;background:#fff;border-radius:14px;padding:13px 15px;box-shadow:0 10px 24px -10px rgba(120,70,40,.35);opacity:0;transform:translateY(18px) scale(.96);transition:.55s cubic-bezier(.3,1.4,.6,1);width:200px}
+.tk-card.in{opacity:1;transform:none}
+.tk-card .k{font-size:10.5px;color:var(--mu);font-weight:600} .tk-card .v{font-size:17px;font-weight:800;margin-top:3px}
+.tk-card .s{font-size:11.5px;color:var(--mu);margin-top:4px;line-height:1.45}
+.tk-card{width:calc((100% - 84px)/3)}
+.c1{left:28px;top:22px} .c2{left:calc(28px + (100% - 84px)/3 + 14px);top:22px} .c3{left:calc(28px + 2*((100% - 84px)/3 + 14px));top:22px}
+.c4{left:28px;top:150px} .c5{left:calc(28px + (100% - 84px)/3 + 14px);top:150px;width:calc(2*(100% - 84px)/3 + 14px);background:var(--ch);color:#fff} .c5 .k,.c5 .s{color:#E6CDBB}
+.bar5{display:flex;gap:3px;margin-top:7px}.bar5 i{flex:1;height:22px;border-radius:3px;background:#F3DCCB}.bar5 i.w{background:var(--co)}
+.chk{list-style:none;margin-top:5px;font-size:12px}.chk li{padding:2px 0}.chk li::before{content:'✓ ';color:var(--co);font-weight:800}
+.tk-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,246,236,.97);opacity:0;pointer-events:none;transition:.6s;z-index:4}
+.tk-done.in{opacity:1}
+.tk-done strong{font-size:84px;font-weight:900;color:var(--co);letter-spacing:-3px;line-height:1}
+.tk-done p{font-size:15px;font-weight:700;margin-top:8px} .tk-done small{font-size:11px;color:var(--mu);margin-top:6px}
+.tk-done img{width:84px;margin-bottom:6px}
+/* right side */
+.tk-side em{font-family:Georgia,serif;font-style:italic;color:#B48A6A;font-size:15px}
+.tk-side h1{font-size:54px;line-height:1.12;font-weight:800;letter-spacing:-2px;margin:10px 0 14px}
+.tk-side h1 span{color:var(--co)}
+.tk-side .lead{font-size:15px;line-height:1.7;color:#5C4E46}
+.tk-now{margin:18px 0 12px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 15px}
+.tk-now small{font-size:11px;color:var(--mu)} .tk-now b{display:block;font-size:19px;margin-top:2px} .tk-now span{font-size:11.5px;color:var(--mu)}
+.tk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tk-chips button{border:1px solid var(--ln);background:#fff;border-radius:20px;padding:7px 13px;font:600 13px inherit;font-family:inherit;cursor:pointer;color:var(--ch)}
+.tk-chips button.on{background:var(--ch);color:#fff;border-color:var(--ch)}
+.tk-prog{margin-top:18px;display:flex;justify-content:space-between;align-items:end;font-size:12.5px;color:var(--mu)}
+.tk-prog b{font-size:22px;color:var(--ch)}
+.tk-pbar{height:9px;border-radius:6px;background:#F1E2D3;margin-top:6px;overflow:hidden}.tk-pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bt),#FF8A6E);transition:width .4s}
+.tk-cta{display:flex;gap:10px;margin-top:16px}
+.tk-cta a{flex:1;text-align:center;padding:14px;border-radius:30px;font-weight:700;font-size:14.5px;text-decoration:none}
+.tk-cta .p{background:var(--bt);color:#fff;box-shadow:0 8px 18px -6px rgba(232,71,60,.6)} .tk-cta .g{border:1.5px solid var(--ch);color:var(--ch)}
+.tk-note{font-size:11px;color:#A8988D;margin-top:10px}
+@media(max-width:880px){
+ .tk-show{grid-template-columns:1fr}.tk-side{order:-1}.tk-side h1{font-size:38px}
+ .tk-stage{height:540px}.tk-steps{display:none}
+ .tk-card{width:calc(50% - 22px)} .c1{left:14px}.c2{left:calc(50% + 8px)}.c3{left:14px;top:160px}.c4{left:calc(50% + 8px);top:160px}.c5{left:14px;top:300px;width:calc(100% - 28px)}
+ .tk-score strong{font-size:32px}
+}
+</style><section class="tk-show" id="tkShow">
+ <div class="tk-frame">
+  <div class="tk-bar"><span class="tk-dots"><i></i><i></i><i></i></span><span class="tk-url">tokkitoeic.com/app</span>
+   <span class="tk-steps" id="tkSteps"><b>1 진단</b><b>2 약점</b><b>3 매일 루틴</b><b>4 오답노트</b><b>5 실전 모의고사</b><b>990</b></span></div>
+  <div class="tk-stage" id="tkStage">
+   <div class="tk-start" id="tkStart"><button class="tk-sw" id="tkSw" aria-label="시작"></button><h3>토끼를 깨워 볼까요?</h3><p>스위치를 누르세요</p></div>
+   <div class="tk-score" id="tkScore"><small>예상 점수</small><strong id="tkNum">0</strong></div>
+   <div class="tk-card c1"><div class="k">STEP 1 · 3분 진단</div><div class="v">12문제 → 예상 점수</div><div class="s">회원가입 없이 바로 시작</div></div>
+   <div class="tk-card c2"><div class="k">STEP 2 · 약점 찾기</div><div class="v">Part 5 · Part 7</div><div class="bar5"><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i></div></div>
+   <div class="tk-card c3"><div class="k">STEP 3 · 오늘 할 일</div><ul class="chk"><li>단어 20개</li><li>Part 5 10문제</li><li>듣기 받아쓰기 1개</li></ul></div>
+   <div class="tk-card c4"><div class="k">STEP 4 · 오답노트</div><div class="v">틀린 것만 다시</div><div class="s">같은 유형이 다시 나올 때까지 반복</div></div>
+   <div class="tk-card c5"><div class="k">STEP 5 · 실전 모의고사</div><div class="v">200문항 · 120분</div><div class="s">실제 시험 순서 그대로<br>파트별 점수 바로 확인</div></div>
+   <div class="tk-track" id="tkTrack"><div class="tk-fill" id="tkFill"></div></div>
+   <div class="tk-ticks" id="tkTicks"><span>0</span><span>300</span><span>500</span><span>700</span><span>900</span><span>990</span></div>
+   <div class="tk-rab" id="tkRab"><img src="rabbit_s.png" alt="토끼"></div>
+   <div class="tk-done" id="tkDone"><img src="rabbit_s.png" alt=""><strong>990</strong><p>목표까지, 토끼가 같이 뜁니다</p><small>학습 흐름을 보여 드리는 예시 화면입니다 · 점수를 보장하지 않습니다</small></div>
+  </div>
+ </div>
+ <div class="tk-side">
+  <em>Tokki Showroom</em>
+  <h1>누르면<br>990까지<br>뛰는 토끼<span>.</span></h1>
+  <p class="lead">지금 점수만 고르세요. 진단부터 실전 모의고사까지,<br>토끼토익이 공부하는 순서를 눈앞에서 보여 드립니다.</p>
+  <div class="tk-now"><small>지금 보여 드리는 중</small><b id="tkFrom">시작 점수 550 → 목표 990</b><span id="tkStepTxt">스위치를 누르면 시작합니다</span></div>
+  <div class="tk-chips" id="tkChips"><button data-s="400">400</button><button data-s="550" class="on">550</button><button data-s="650">650</button><button data-s="750">750</button><button data-s="850">850</button></div>
+  <div class="tk-prog"><span>990까지</span><b id="tkSec">0초</b></div>
+  <div class="tk-pbar"><i id="tkPbar"></i></div>
+  <div class="tk-cta"><a class="p" href="/app">무료 3분 진단 시작</a><a class="g" href="/app#sample">한 문제 풀어보기</a></div>
+  <p class="tk-note">화면은 학습 순서 예시입니다. 실제 점수는 공부량에 따라 달라집니다.</p>
+ </div>
+</section><script>
+(function(){
+ var start=550,run=0,timer=[],t0=0,tick=null,TOTAL=8;
+ var $=function(i){return document.getElementById(i)};
+ var steps=[].slice.call($('tkSteps').children), cards=[].slice.call(document.querySelectorAll('.tk-card'));
+ var txt=['3분 진단으로 지금 점수를 봅니다','약한 파트를 찾아냅니다','오늘 할 일 3개만 합니다','틀린 문제만 다시 풉니다','실전 모의고사 200문항으로 마무리','990 도전 완료'];
+ function pos(s){return (s/990)*100}
+ function setScore(s){
+  var tr=$('tkTrack'),w=tr.clientWidth;
+  $('tkFill').style.width=pos(s)+'%';
+  $('tkRab').style.left=(28+w*s/990)+'px';
+  var el=$('tkNum'),from=+el.textContent||0,st=performance.now();
+  (function an(n){var p=Math.min(1,(n-st)/800);el.textContent=Math.round(from+(s-from)*p);if(p<1)requestAnimationFrame(an)})(st);
+ }
+ function reset(){timer.forEach(clearTimeout);timer=[];clearInterval(tick);
+  steps.forEach(function(b){b.className=''});cards.forEach(function(c){c.classList.remove('in')});
+  $('tkDone').classList.remove('in');$('tkPbar').style.width='0';$('tkSec').textContent=TOTAL+'초';}
+ function go(){
+  reset();run++;var my=run;
+  $('tkStart').style.opacity=0;$('tkStart').style.pointerEvents='none';
+  ['tkTrack','tkTicks','tkRab','tkScore'].forEach(function(i){$(i).style.opacity=1});
+  $('tkNum').textContent='0';setScore(0);
+  var gap=TOTAL*1000/6, sc=[start, start+Math.round((990-start)*.25), start+Math.round((990-start)*.45), start+Math.round((990-start)*.65), start+Math.round((990-start)*.85), 990];
+  sc.forEach(function(v,i){timer.push(setTimeout(function(){if(my!==run)return;
+   steps.forEach(function(b,j){b.className=j<i?'on':(j===i?'now':'')});
+   if(cards[i])cards[i].classList.add('in');
+   $('tkStepTxt').textContent='STEP '+(i+1)+' · '+txt[i];
+   setScore(v);
+   if(i===5)timer.push(setTimeout(function(){$('tkDone').classList.add('in')},900));
+  },300+i*gap))});
+  t0=performance.now();
+  tick=setInterval(function(){var e=(performance.now()-t0)/1000,p=Math.min(1,e/TOTAL);
+   $('tkPbar').style.width=(p*100)+'%';$('tkSec').textContent=Math.max(0,Math.ceil(TOTAL-e))+'초';if(p>=1)clearInterval(tick)},120);
+ }
+ $('tkSw').addEventListener('click',function(){this.classList.add('on');setTimeout(go,350)});
+ [].forEach.call($('tkChips').children,function(b){b.addEventListener('click',function(){
+  [].forEach.call($('tkChips').children,function(x){x.classList.remove('on')});b.classList.add('on');
+  start=+b.dataset.s;$('tkFrom').textContent='시작 점수 '+start+' → 목표 990';$('tkSw').classList.add('on');go();})});
+ $('tkSec').textContent=TOTAL+'초';
+ // 화면에 보이면 2초 뒤 자동 시작
+ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!run){setTimeout(function(){if(!run){$('tkSw').classList.add('on');go()}},2000);io.disconnect()}});
+ io.observe($('tkStage'));
+})();
+</script></section>
 <section class="try" id="try"><div class="wrap">
   <div class="center rv">
     <div class="eye">TRY NOW</div>
@@ -296,19 +434,18 @@ footer b{color:var(--ink)}
 
 <section class="fix" id="fix"><div class="wrap">
   <div class="center rv">
-    <div class="eye">REVIEW → FIX</div>
-    <h2>AI 토익 앱 리뷰 380건,<br>불편부터 먼저 고쳤습니다</h2>
-    <p class="sub">구글플레이에 올라온 AI 토익 앱 리뷰 380건 가운데 별점 4점 이하 112건을 하나하나 분류했습니다. 많이 나온 불편부터 고쳤습니다.</p>
+    <div class="eye">PROBLEM → FIX</div>
+    <h2>토익 앱 쓰면서 불편했던 것,<br>먼저 고쳤습니다</h2>
+    <p class="sub">공부하다 흐름이 끊기는 것부터 하나씩 없앴습니다.</p>
   </div>
   <div class="fgrid">
-    <div class="fc rv"><span class="n">불만 27건</span><p class="bad">공부 중간에 뜨는 결제 광고 팝업</p><p class="good">공부 화면에는 광고를 띄우지 않습니다</p></div>
-    <div class="fc rv"><span class="n">불만 22건</span><p class="bad">폰에서 Part 7 지문과 문제를 오가기 불편</p><p class="good">지문은 위에 고정, 손가락으로 밑줄 긋기</p></div>
-    <div class="fc rv"><span class="n">불만 19건</span><p class="bad">해설이 짧거나 틀림</p><p class="good">토익 강사가 검수한 함정 해설</p></div>
-    <div class="fc rv"><span class="n">불만 17건</span><p class="bad">모르고 구독돼 환불이 안 됨</p><p class="good">자동결제 없이 필요한 기간만</p></div>
-    <div class="fc rv"><span class="n">불만 15건</span><p class="bad">같은 문제가 계속 반복</p><p class="good">맞힌 문제는 빼고, 틀린 문제만 다시</p></div>
-    <div class="fc rv"><span class="n">불만 9건</span><p class="bad">듣기 다시 듣기·일시정지가 안 됨</p><p class="good">연습할 때는 몇 번이든 다시 듣기</p></div>
+    <div class="fc rv"><p class="bad">공부 중간에 뜨는 결제 광고 팝업</p><p class="good">공부 화면에는 광고를 띄우지 않습니다</p></div>
+    <div class="fc rv"><p class="bad">폰에서 Part 7 지문과 문제를 오가기 불편</p><p class="good">지문은 위에 고정, 손가락으로 밑줄 긋기</p></div>
+    <div class="fc rv"><p class="bad">해설이 짧거나 틀림</p><p class="good">토익 강사가 검수한 함정 해설</p></div>
+    <div class="fc rv"><p class="bad">모르고 구독돼 환불이 안 됨</p><p class="good">자동결제 없이 필요한 기간만</p></div>
+    <div class="fc rv"><p class="bad">같은 문제가 계속 반복</p><p class="good">맞힌 문제는 빼고, 틀린 문제만 다시</p></div>
+    <div class="fc rv"><p class="bad">듣기 다시 듣기·일시정지가 안 됨</p><p class="good">연습할 때는 몇 번이든 다시 듣기</p></div>
   </div>
-  <p class="src">조사: 2026년 11월 24일, 구글플레이 공개 리뷰 · 한 리뷰에 불만이 여러 개면 각각 셌습니다</p>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -359,7 +496,7 @@ footer b{color:var(--ink)}
   <div class="center rv">
     <div class="eye">CHECKLIST</div>
     <h2>토익 앱 고를 때,<br>이 5가지만 확인하세요</h2>
-    <p class="sub">리뷰 380건에서 사람들이 가장 많이 후회한 것들입니다.</p>
+    <p class="sub">결제 전에 꼭 확인하세요.</p>
   </div>
   <div class="chk rv">
     <div class="r"><div>확인할 것</div><div style="justify-self:center">토끼토익</div></div>
