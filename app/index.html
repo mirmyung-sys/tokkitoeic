@@ -161,7 +161,7 @@ footer{padding:26px 0 30px;border-top:1px solid var(--line);font-size:12px;color
 .ask{margin-top:10px;display:grid;gap:8px}.ask textarea{min-height:80px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
 .askbtn{margin-top:10px;background:none;border:0;color:var(--btn);font-weight:800;font-size:14px;text-decoration:underline}
 .ref{font-size:13px;color:var(--sub);line-height:1.7}
-</style>
+.tr{margin-top:8px;font-size:.92em}.tr summary{cursor:pointer;color:var(--coral,#E8473C);font-weight:700}.tr hr{border:0;border-top:1px dashed #E9D6C6;margin:8px 0}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -272,6 +272,7 @@ footer{padding:26px 0 30px;border-top:1px solid var(--line);font-size:12px;color
 </div></nav>
 <div class="toast" id="toast"></div>
 
+<script src="/app/bank.js?v=1214"></script>
 <script>
 /* ===== 문항 ===== */
 var DIAG=[
@@ -326,6 +327,9 @@ var VOCA=[['submit','제출하다','Please submit the form by Friday.'],['reimbu
 var PARTS=[['1','사진 묘사','LC',['p1_1','p1_2','p1_3','p1_4','p1_5','p1_6']],['2','질의 응답','LC',['d1','d2','d3','d4']],['3','짧은 대화','LC',['c1','c2','c3']],['4','짧은 담화','LC',['c4','c5','c6']],['5','단문 빈칸','RC',['d5','d6','d7','d8','d9','d10','r1','r2','r3','r4','r5','r6']],['6','장문 빈칸','RC',['d11']],['7','독해','RC',['d12']]];
 var P1=[{"id": "p1_1", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 1, "img": "/img/tk_p1_1.jpg", "au": "/audio/tk_p1_1.mp3", "o": ["A", "B", "C", "D"], "a": 1, "s": "(A) A woman is planting a tree.<br>(B) A woman is watering some plants.<br>(C) Some flowers are being arranged in a vase.<br>(D) She's opening a window.", "e": "물뿌리개로 화분에 물을 주는 중입니다. planting(심기)·arranged in a vase(꽃병 꽂기)는 사진에 없는 동작, window는 사진에 보이는 단어로 만든 함정입니다."}, {"id": "p1_2", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 1, "img": "/img/tk_p1_2.jpg", "au": "/audio/tk_p1_2.mp3", "o": ["A", "B", "C", "D"], "a": 0, "s": "(A) A man is stacking boxes on a cart.<br>(B) A man is unloading a truck.<br>(C) Some boxes are being opened.<br>(D) A man is sweeping the floor.", "e": "손수레(cart)에 상자를 쌓고 있습니다. truck은 사진에 없고, 상자는 닫혀 있어 being opened도 오답. stack = 쌓다."}, {"id": "p1_3", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 1, "img": "/img/tk_p1_3.jpg", "au": "/audio/tk_p1_3.mp3", "o": ["A", "B", "C", "D"], "a": 2, "s": "(A) A presenter is pointing at a screen.<br>(B) Some chairs are being stacked.<br>(C) Some people are seated at a table.<br>(D) They're shaking hands.", "e": "네 사람이 테이블에 앉아 있는 상태 묘사 seated가 정답. 화면·악수·의자 쌓기 동작은 사진에 없습니다."}, {"id": "p1_4", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 2, "img": "/img/tk_p1_4.jpg", "au": "/audio/tk_p1_4.mp3", "o": ["A", "B", "C", "D"], "a": 3, "s": "(A) A man is riding a bicycle.<br>(B) Some bicycles are being repaired.<br>(C) A fence is being painted.<br>(D) Some bicycles are parked along a fence.", "e": "사람 없는 사진은 「사물 + 위치」 문장이 답입니다. be parked along = ~을 따라 세워져 있다. riding·being repaired는 사람이 있어야 하는 동작."}, {"id": "p1_5", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 2, "img": "/img/tk_p1_5.jpg", "au": "/audio/tk_p1_5.mp3", "o": ["A", "B", "C", "D"], "a": 1, "s": "(A) She's paying at a register.<br>(B) She's reaching for an item on a shelf.<br>(C) Some shelves are being installed.<br>(D) She's pushing a shopping cart.", "e": "선반 위 물건에 손을 뻗는 동작 reaching for가 정답. register(계산대)·cart(카트)는 사진에 없습니다."}, {"id": "p1_6", "t": "lc", "p": "LC Part 1 · 사진 묘사", "k": "Part 1 사진", "lv": 2, "img": "/img/tk_p1_6.jpg", "au": "/audio/tk_p1_6.mp3", "o": ["A", "B", "C", "D"], "a": 2, "s": "(A) Some people are swimming in the water.<br>(B) A boat is sailing under a bridge.<br>(C) Some boats are docked in a harbor.<br>(D) Some boats are being painted.", "e": "사람 없는 항구 사진 → 배가 정박된 상태 docked가 정답. swimming·bridge는 사진에 없는 것, being painted는 사람이 있어야 하는 진행 동작."}];
 var ALL={};DIAG.concat(P5).concat(P34).concat(P1).forEach(function(q){ALL[q.id]=q;});
+/* 2026-12-14 문제은행 500문항(유쌤 검수 1~5차)을 파트 연습·오늘 루틴에 연결 */
+if(typeof BANK==='undefined')var BANK=[];
+BANK.forEach(function(q){ALL[q.id]=q;var P=PARTS.filter(function(p){return p[0]===q.pt;})[0];if(P)P[3].push(q.id);});
 
 /* ===== 저장 ===== */
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem('tk_'+k));return v==null?d:v;}catch(e){return d;}}
@@ -431,9 +435,11 @@ function wnCard(q,my){var ans=function(i){return i<0||i==null?'모르겠어요':
 
 /* ===== 오늘 루틴 ===== */
 function rtSet(){var w=Object.keys(ld('wrong',{})).slice(0,4).map(function(id){return ALL[id];}).filter(Boolean);
- var ids=w.map(function(q){return q.id;});
- var p5=P5.filter(function(q){return ids.indexOf(q.id)<0;});
- var lc=DIAG.filter(function(q){return q.t==='lc'&&ids.indexOf(q.id)<0;}).slice(0,2);
+ var ids=w.map(function(q){return q.id;}),st=ld('stat',{});
+ function fresh(f,n){return BANK.filter(function(q){return f(q)&&!st[q.id]&&ids.indexOf(q.id)<0;}).slice(0,n);}
+ /* 매일 안 푼 새 문제: 오답 최대 4 + Part 5 + Part 2 2개 = 10문제 (다 풀면 기존 문제로) */
+ var np=8-w.length,p5=fresh(function(q){return q.pt==='5';},np);if(p5.length<np)p5=p5.concat(P5.filter(function(q){return ids.indexOf(q.id)<0;})).slice(0,np);
+ var lc=fresh(function(q){return q.pt==='2';},2);if(lc.length<2)lc=lc.concat(DIAG.filter(function(q){return q.t==='lc'&&ids.indexOf(q.id)<0;})).slice(0,2);
  return w.concat(p5).concat(lc).slice(0,10);}
 function startRt(){S.mode='rt';S.set=rtSet();startSet();}
 function renderRt(){var r=ld('rt',{}),done=!!r[today()],wn=Object.keys(ld('wrong',{})).length,hist=ld('hist',[]);
@@ -464,7 +470,7 @@ function reserve(f){var p=f.p.value.replace(/\D/g,'');if(p.length<10){toast('휴
 
 
 /* ===== 학습: 리포트 · 파트 지도 · 모의고사 ===== */
-function ALL_G(g){return P34.filter(function(x){return x.g===g;});}
+function ALL_G(g){return P34.concat(BANK).filter(function(x){return x.g===g;});}
 function stat(id,ok){var t=ld('stat',{});t[id]=t[id]||[0,0];t[id][1]++;if(ok)t[id][0]++;sv('stat',t);}
 function partRate(ids){var t=ld('stat',{}),c=0,n=0,seen=0;ids.forEach(function(id){if(t[id]){c+=t[id][0];n+=t[id][1];seen++;}});return {p:n?Math.round(c/n*100):null,seen:seen};}
 function graph(h){if(!h.length)return '<div class="empty" style="padding:18px">진단을 풀면 점수 그래프가 그려집니다.</div>';
