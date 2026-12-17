@@ -354,8 +354,13 @@ function begin(lc){S.lc=lc;S.mode='diag';S.set=DIAG.filter(function(q){return lc
 
 /* ===== 문제 풀기 ===== */
 function startSet(){S.i=0;S.ans=[];S.t0=Date.now();clearInterval(S.timer);
- S.timer=setInterval(tick,1000);go('test');render();tick();}
-function tick(){var s=Math.floor((Date.now()-S.t0)/1000);document.getElementById('tTime').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+ /* 12/17 대표님: 점수가 나오는 시험(진단·모의고사)은 실전 시간 제한 — LC 문항당 35초, RC 문항당 45초(실전 100문항 75분 비율), 끝나면 자동 제출 */
+ S.lim=0;if(S.mode==='mock'||S.mode==='diag'){S.set.forEach(function(q){S.lim+=(q.t==='lc'?35:45);});}
+ go('test');S.timer=setInterval(tick,1000);render();tick();}
+function tick(){var s=Math.floor((Date.now()-S.t0)/1000),el=document.getElementById('tTime');
+ if(S.lim){var r=Math.max(0,S.lim-s);el.textContent='남은 시간 '+Math.floor(r/60)+':'+('0'+r%60).slice(-2);el.style.color=r<=60?'#E8473C':'';
+  if(r<=0){clearInterval(S.timer);toast('시간이 끝났어요. 푼 데까지 채점합니다');finish();}return;}
+ el.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
 function render(){var q=S.set[S.i],n=S.set.length;
  document.getElementById('tLab').textContent=({diag:'3분 진단 · ',rt:'오늘 루틴 · ',pr:'파트 연습 · ',mock:'미니 모의고사 · '}[S.mode])+(S.i+1)+' / '+n;
  document.getElementById('tProg').style.width=(S.i/n*100)+'%';
