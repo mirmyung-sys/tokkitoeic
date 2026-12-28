@@ -193,7 +193,7 @@ d.querySelector('form').onsubmit=function(ev){ev.preventDefault();if(document.ge
       <button class="btn" onclick="startOb()">무료 3분 진단 시작</button>
       <button class="btn ghost" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">정식 오픈 알림 받기</button>
     </div>
-    <span class="small" id="lastLine">결제 정보 묻지 않음 · 공부 화면에 광고 없음</span>
+    <span class="small" id="lastLine">결제 정보 묻지 않음 · 공부 화면에 광고 없음</span><div id="setPick" style="margin-top:14px"><button onclick="openSets()" style="padding:10px 14px;border:1px solid #F28C28;background:#fff;color:#c45f00;border-radius:10px;font-weight:700">📚 차수별 문제 풀기 (관리자)</button><div id="setList"></div></div>
   </div>
 
   <section>
@@ -548,5 +548,10 @@ function renderPass(){document.getElementById('v-pass').innerHTML='<div class="o
 setFs(ld('fs',17));renderHome();updDot();
 </script>
 <script>try{if(location.hash==="#diag")setTimeout(function(){startOb()},300);if(location.hash==="#reserve")setTimeout(function(){var r=document.getElementById("reserve");r&&r.scrollIntoView()},400)}catch(e){}</script>
+<script>/* 2026-12-28 차수별 문제(관리자 전용) */
+function openSets(){var L=document.getElementById('setList');L.innerHTML='불러오는 중…';var sc=document.createElement('script');sc.src='/app/sets/index.js?v='+Date.now();sc.onload=function(){L.innerHTML='<p class="small" style="margin:8px 0">차수 '+SETIDX.length+'개 · 🔊 = 음성 있음, 🔇 = 음성 준비 중(스크립트로 확인)</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+SETIDX.map(function(x){return '<button onclick="loadSet('+x.n+')" style="padding:6px 9px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:14px">'+x.n+'차 '+(x.au?'🔊':'🔇')+'</button>';}).join('')+'</div>';};sc.onerror=function(){L.innerHTML='목록을 못 불러왔습니다';};document.head.appendChild(sc);}
+function loadSet(n){var k='SET'+n;function run(){var Q=window[k];Q.forEach(function(q){ALL[q.id]=q;if(q.noau&&q.s&&q.e.indexOf('음성 준비 중')<0){q.e='<div style="color:#c45f00;font-size:13px;margin-bottom:4px">🔇 음성 준비 중 — 위 스크립트로 확인하세요</div>'+q.e;}});BANK=BANK.concat(Q.filter(function(q){return !BANK.some(function(b){return b.id===q.id;});}));S.mode='pr';S.lc=true;S.played=null;S.set=Q.slice();startSet();}
+ if(window[k])return run();var sc=document.createElement('script');sc.src='/app/sets/s'+n+'.js?v=1228';sc.onload=run;sc.onerror=function(){toast(n+'차를 못 불러왔습니다');};document.head.appendChild(sc);}
+</script>
 </body>
 </html>
