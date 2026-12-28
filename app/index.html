@@ -162,6 +162,15 @@ footer{padding:26px 0 30px;border-top:1px solid var(--line);font-size:12px;color
 .askbtn{margin-top:10px;background:none;border:0;color:var(--btn);font-weight:800;font-size:14px;text-decoration:underline}
 .ref{font-size:13px;color:var(--sub);line-height:1.7}
 .tr{margin-top:8px;font-size:.92em}.tr summary{cursor:pointer;color:var(--coral,#E8473C);font-weight:700}.tr hr{border:0;border-top:1px dashed #E9D6C6;margin:8px 0}</style>
+<script>/* 2026-12-28 대표님: 관리자 모드 — 비밀번호 있어야 입장 */
+(function(){try{if(sessionStorage.getItem('tkAdm')==='1')return;}catch(e){}
+document.documentElement.style.visibility='hidden';
+document.addEventListener('DOMContentLoaded',function(){
+var d=document.createElement('div');d.id='tkGate';d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#FFF8EE;display:flex;align-items:center;justify-content:center;visibility:visible;font-family:sans-serif');
+d.innerHTML='<form style="background:#fff;padding:28px 24px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.12);width:280px;text-align:center"><div style="font-size:20px;font-weight:800;margin-bottom:6px">토끼토익 관리자 입장</div><div style="font-size:13px;color:#666;margin-bottom:16px">2027년 2월 공개 예정 · 관계자 전용</div><input id="tkPw" type="password" inputmode="numeric" placeholder="비밀번호" style="width:100%;box-sizing:border-box;padding:12px;font-size:18px;border:1px solid #ccc;border-radius:10px;text-align:center"><button style="margin-top:12px;width:100%;padding:12px;font-size:16px;font-weight:700;border:0;border-radius:10px;background:#F28C28;color:#fff">입장</button><div id="tkErr" style="color:#c00;font-size:13px;margin-top:8px"></div></form>';
+document.body.appendChild(d);
+d.querySelector('form').onsubmit=function(ev){ev.preventDefault();if(document.getElementById('tkPw').value==='8888'){try{sessionStorage.setItem('tkAdm','1')}catch(e){}d.remove();document.documentElement.style.visibility='visible';}else{document.getElementById('tkErr').textContent='비밀번호가 다릅니다';}};
+});})();</script>
 </head>
 <body>
 <header><div class="wrap">
